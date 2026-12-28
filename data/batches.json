@@ -1,0 +1,5 @@
+{
+  "schemaVersion": "1.0",
+  "notes": "Official CEYLORA production batch registry. Add verified production batch records here (or connect a production database in src/lib/traceability.ts) so QR codes on physical bottles resolve to real batch documentation. Unregistered codes are never marked as verified.",
+  "batches": []
+}

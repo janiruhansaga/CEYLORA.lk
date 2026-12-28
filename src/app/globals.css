@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #F5EFE5;
+  --color-cream-deep: #EDE3D2;
+  --color-cinnamon: #9B4F2E;
+  --color-terracotta: #A94E32;
+  --color-espresso: #241711;
+  --color-espresso-deep: #180F0B;
+  --color-espresso-soft: #312018;
+  --color-gold: #B89A62;
+  --color-gold-light: #D4BA87;
+  --color-sand: #DCC9AE;
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-cinzel), var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --ceylora-cream: #F5EFE5;
+  --ceylora-cinnamon: #9B4F2E;
+  --ceylora-terracotta: #A94E32;
+  --ceylora-espresso: #241711;
+  --ceylora-gold: #B89A62;
+  --ceylora-sand: #DCC9AE;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #241711;
+  color: #F5EFE5;
+}
+
+body {
+  font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #241711;
+  color: #F5EFE5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(184, 154, 98, 0.35);
+  color: #F5EFE5;
+}
+
+/* Luxury Editorial Subtle Paper/Film Grain */
+.editorial-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Hero Perfume Bottle Subtle Float */
+@keyframes ceylora-float {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-bottle-float {
+  animation: ceylora-float 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Specular Light Sweep Across Perfume Bottle */
+@keyframes ceylora-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateX(180%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(180%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.animate-bottle-sheen {
+  animation: ceylora-sheen 9s ease-in-out infinite;
+}
+
+/* Subtle Atmospheric Golden Dust Motes */
+@keyframes ceylora-mote {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.55;
+  }
+  75% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(18px, -68px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-golden-mote {
+  animation: ceylora-mote var(--mote-duration, 12s) ease-in-out var(--mote-delay, 0s) infinite;
+}
+
+/* Gentle Scroll Indicator Pulse */
+@keyframes ceylora-scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  40% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  65% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+.animate-scroll-line {
+  animation: ceylora-scroll-line 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Luxury Animated Underline */
+.luxury-link {
+  position: relative;
+}
+
+.luxury-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxury-link:hover::after,
+.luxury-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Editorial Button Sweep */
+.btn-luxury-primary {
+  position: relative;
+  overflow: hidden;
+  transition: color 0.4s ease, border-color 0.4s ease, transform 0.35s ease;
+}
+
+.btn-luxury-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #B89A62;
+  transform: translateY(101%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.btn-luxury-primary:hover::before,
+.btn-luxury-primary:focus-visible::before {
+  transform: translateY(0%);
+}
+
+.btn-luxury-primary > span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-bottle-float,
+  .animate-bottle-sheen,
+  .animate-golden-mote,
+  .animate-scroll-line {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom Subtle Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #180F0B;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(184, 154, 98, 0.35);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 154, 98, 0.65);
+}
