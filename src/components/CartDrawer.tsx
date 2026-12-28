@@ -202,7 +202,7 @@ export function CartDrawer() {
                       <span>Explore Demo Boutique</span>
                     </Link>
                     <Link
-                      href="/#gift-card"
+                      href="/gift-card"
                       onClick={() => setCartOpen(false)}
                       className="rounded-xl border border-gold/25 py-3 text-xs uppercase tracking-[0.22em] text-sand hover:border-gold hover:text-cream transition-colors"
                     >

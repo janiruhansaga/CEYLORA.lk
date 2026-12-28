@@ -131,6 +131,12 @@ export function Footer() {
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <Link
+              href="/gift-card"
+              className="hover:text-gold-light transition-colors"
+            >
+              Gift Cards
+            </Link>
+            <Link
               href="/privacy"
               className="hover:text-gold-light transition-colors"
             >

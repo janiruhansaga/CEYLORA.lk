@@ -25,16 +25,26 @@ export interface HeroSlide {
   imageAlt: string;
 }
 
-export type GiftCardThemeId = "espresso-gold" | "ceylon-cream" | "terracotta-silk";
+export type GiftCardThemeId =
+  | "noir-espresso"
+  | "ceylon-cream"
+  | "cinnamon-harvest"
+  | "misty-highlands";
 
 export interface GiftCardTheme {
   id: GiftCardThemeId;
   name: string;
+  shortLabel: string;
   tagline: string;
-  surfaceClass: string;
+  artwork: string;
+  isLight: boolean;
   textClass: string;
   accentClass: string;
+  mutedClass: string;
   borderClass: string;
+  canvasTextColor: string;
+  canvasAccentColor: string;
+  canvasMutedColor: string;
 }
 
 export const heroSlides: HeroSlide[] = [
@@ -155,34 +165,64 @@ export const demoStoreProducts: StoreProduct[] = [
 
 export const giftCardThemes: GiftCardTheme[] = [
   {
-    id: "espresso-gold",
-    name: "Espresso & Gold",
-    tagline: "Deep Ceylon Espresso with Muted Gold Foil",
-    surfaceClass:
-      "bg-[linear-gradient(135deg,rgba(36,23,17,0.94)_0%,rgba(58,34,23,0.88)_52%,rgba(24,15,11,0.96)_100%)]",
+    id: "noir-espresso",
+    name: "Noir Espresso & Gold",
+    shortLabel: "30ml Flacon · Gold Foil",
+    tagline: "Velvet Deep Espresso featuring the 30ml amber flacon & gold foil border",
+    artwork: assetPath("/images/giftcards/card-noir-espresso.webp"),
+    isLight: false,
     textClass: "text-cream",
     accentClass: "text-gold-light",
+    mutedClass: "text-sand/85",
     borderClass: "border-gold/45",
+    canvasTextColor: "#F5EFE5",
+    canvasAccentColor: "#D4BA87",
+    canvasMutedColor: "#DCC9AE",
   },
   {
     id: "ceylon-cream",
     name: "Warm Ceylon Cream",
-    tagline: "Uncoated Cotton Cream with Cinnamon Serif",
-    surfaceClass:
-      "bg-[linear-gradient(135deg,rgba(245,239,229,0.96)_0%,rgba(235,222,202,0.94)_55%,rgba(220,201,174,0.94)_100%)]",
+    shortLabel: "Cotton Box · Cinnamon Foil",
+    tagline: "Sunlit uncoated cotton cream with the luxury CEYLORA presentation box",
+    artwork: assetPath("/images/giftcards/card-ceylon-cream.webp"),
+    isLight: true,
     textClass: "text-espresso",
     accentClass: "text-cinnamon",
+    mutedClass: "text-espresso/75",
     borderClass: "border-cinnamon/35",
+    canvasTextColor: "#211710",
+    canvasAccentColor: "#9B4F2E",
+    canvasMutedColor: "#4A3628",
   },
   {
-    id: "terracotta-silk",
-    name: "Cinnamon Terracotta",
-    tagline: "Burnt Terracotta Silk with Antique Gold",
-    surfaceClass:
-      "bg-[linear-gradient(135deg,rgba(155,79,46,0.94)_0%,rgba(169,78,50,0.88)_48%,rgba(52,27,18,0.96)_100%)]",
+    id: "cinnamon-harvest",
+    name: "Ceylon Cinnamon Harvest",
+    shortLabel: "Macro Quills · Terracotta",
+    tagline: "Authentic paper-thin Sri Lankan Ceylon cinnamon quills in warm amber veil",
+    artwork: assetPath("/images/giftcards/card-cinnamon-harvest.webp"),
+    isLight: false,
     textClass: "text-cream",
-    accentClass: "text-sand",
-    borderClass: "border-sand/45",
+    accentClass: "text-gold-light",
+    mutedClass: "text-sand/90",
+    borderClass: "border-gold/50",
+    canvasTextColor: "#F5EFE5",
+    canvasAccentColor: "#E5CFA0",
+    canvasMutedColor: "#EDE3D2",
+  },
+  {
+    id: "misty-highlands",
+    name: "Misty Hills of Ceylon",
+    shortLabel: "Golden Dawn · Plantation",
+    tagline: "Sun-drenched Southern Sri Lankan cinnamon hills at golden sunrise",
+    artwork: assetPath("/images/giftcards/card-misty-highlands.webp"),
+    isLight: false,
+    textClass: "text-cream",
+    accentClass: "text-gold-light",
+    mutedClass: "text-sand/90",
+    borderClass: "border-gold/45",
+    canvasTextColor: "#F5EFE5",
+    canvasAccentColor: "#E5CFA0",
+    canvasMutedColor: "#F0E5D5",
   },
 ];
 

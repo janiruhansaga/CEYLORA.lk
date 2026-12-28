@@ -55,7 +55,7 @@ interface StoreContextValue {
     quantity?: number,
     giftWrap?: boolean
   ) => void;
-  addGiftCard: (amountLkr: number, meta: GiftCardMeta) => void;
+  addGiftCard: (amountLkr: number, meta: GiftCardMeta, cardImage?: string) => void;
   updateQuantity: (id: string, delta: number) => void;
   removeItem: (id: string) => void;
   clearCart: () => void;
@@ -197,7 +197,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   );
 
   const addGiftCard = useCallback(
-    (amountLkr: number, meta: GiftCardMeta) => {
+    (amountLkr: number, meta: GiftCardMeta, cardImage?: string) => {
       const uniqueId = `gift-card-${Date.now().toString(36)}`;
       setItems((prev) => [
         ...prev,
@@ -209,7 +209,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           subtitle: `For ${meta.recipientName || "Someone Special"} · ${meta.themeName}`,
           unitPriceLkr: amountLkr,
           quantity: 1,
-          image: assetPath("/images/packaging-luxury.webp"),
+          image: cardImage || assetPath("/images/giftcards/card-noir-espresso.webp"),
           giftCardMeta: meta,
         },
       ]);

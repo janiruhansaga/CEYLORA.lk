@@ -63,7 +63,7 @@ export const siteConfig = {
     { label: "Our Story", href: "/#story" },
     { label: "The Fragrance", href: "/#fragrance" },
     { label: "Boutique", href: "/#boutique" },
-    { label: "Gift Card", href: "/#gift-card" },
+    { label: "Gift Card", href: "/gift-card" },
     { label: "Traceability", href: "/traceability" },
     { label: "Contact", href: "/#contact" },
   ],

@@ -75,6 +75,8 @@ export function Navbar() {
               const isActive =
                 (item.href === "/traceability" &&
                   pathname.startsWith("/traceability")) ||
+                (item.href === "/gift-card" &&
+                  pathname.startsWith("/gift-card")) ||
                 (item.href === "/#home" && pathname === "/");
               return (
                 <Link
