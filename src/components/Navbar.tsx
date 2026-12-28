@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, ShoppingBag, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { useStore } from "@/context/StoreContext";
 
 export function Navbar() {
   const pathname = usePathname();
+  const { itemCount, setCartOpen } = useStore();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -43,22 +45,22 @@ export function Navbar() {
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ease-out ${
           solidHeader
-            ? "bg-espresso/95 backdrop-blur-md border-b border-gold/15 py-3.5 shadow-[0_12px_40px_rgba(10,5,2,0.35)]"
+            ? "liquid-glass-strong border-x-0 border-t-0 py-3.5"
             : "bg-gradient-to-b from-espresso-deep/80 via-espresso-deep/35 to-transparent py-6"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-10">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 lg:px-10">
           {/* Brand Wordmark */}
           <Link
             href="/"
             onClick={() => setMobileOpen(false)}
-            className="group flex flex-col items-start focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/70 rounded-sm"
+            className="group shrink-0 flex flex-col items-start focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/70 rounded-sm"
             aria-label="CEYLORA — The Soul of Ceylon, Home"
           >
-            <span className="font-display text-xl sm:text-2xl tracking-[0.28em] text-cream transition-colors duration-300 group-hover:text-gold-light">
+            <span className="font-display text-xl sm:text-2xl tracking-[0.26em] text-cream transition-colors duration-300 group-hover:text-gold-light whitespace-nowrap">
               {siteConfig.brandName}
             </span>
-            <span className="mt-0.5 text-[9px] tracking-[0.34em] uppercase text-gold/85 hidden sm:block">
+            <span className="mt-0.5 text-[9px] tracking-[0.3em] uppercase text-gold/85 hidden sm:block whitespace-nowrap">
               {siteConfig.mainTagline}
             </span>
           </Link>
@@ -66,7 +68,7 @@ export function Navbar() {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-8 xl:gap-10"
+            className="hidden lg:flex items-center gap-5 xl:gap-7"
           >
             {siteConfig.navigation.map((item) => {
               const isActive =
@@ -77,7 +79,7 @@ export function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className={`luxury-link text-xs uppercase tracking-[0.22em] transition-colors duration-300 ${
+                  className={`luxury-link whitespace-nowrap text-[11px] uppercase tracking-[0.17em] transition-colors duration-300 ${
                     isActive
                       ? "text-gold-light"
                       : "text-cream/85 hover:text-cream"
@@ -89,11 +91,24 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Desktop Subtle CTA + Mobile Trigger */}
-          <div className="flex items-center gap-4">
+          {/* Desktop Cart Bag & Subtle CTA + Mobile Trigger */}
+          <div className="flex shrink-0 items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              aria-label={`Open Demo Boutique Bag (${itemCount} items)`}
+              className="liquid-glass-pill whitespace-nowrap relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-cream hover:border-gold/70 hover:text-gold-light transition-all cursor-pointer"
+            >
+              <ShoppingBag className="h-3.5 w-3.5 text-gold-light" />
+              <span className="hidden sm:inline">Bag</span>
+              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-semibold text-espresso-deep">
+                {itemCount}
+              </span>
+            </button>
+
             <Link
               href="/traceability"
-              className="hidden lg:inline-flex items-center gap-2 border border-gold/40 px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-gold-light transition-all duration-300 hover:border-gold hover:bg-gold/10 hover:text-cream"
+              className="hidden 2xl:inline-flex whitespace-nowrap items-center gap-2 rounded-full border border-gold/40 px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-gold-light transition-all duration-300 hover:border-gold hover:bg-gold/10 hover:text-cream"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-gold" />
               QR Story

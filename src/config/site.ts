@@ -32,7 +32,10 @@ export const siteConfig = {
       process.env.NEXT_PUBLIC_CONTACT_EMAIL || "concierge@ceylora.lk",
     partnershipsEmail:
       process.env.NEXT_PUBLIC_PARTNERSHIPS_EMAIL || "partnerships@ceylora.lk",
-    phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "",
+    phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "078 335 1453",
+    whatsappLocal: "0783351453",
+    whatsappDisplay: "078 335 1453",
+    whatsappInternational: "94783351453",
     location: process.env.NEXT_PUBLIC_LOCATION || "Colombo, Sri Lanka",
   },
   social: [
@@ -59,8 +62,9 @@ export const siteConfig = {
     { label: "Home", href: "/#home" },
     { label: "Our Story", href: "/#story" },
     { label: "The Fragrance", href: "/#fragrance" },
+    { label: "Boutique", href: "/#boutique" },
+    { label: "Gift Card", href: "/#gift-card" },
     { label: "Traceability", href: "/traceability" },
-    { label: "Sustainability", href: "/#sustainability" },
     { label: "Contact", href: "/#contact" },
   ],
 } as const;

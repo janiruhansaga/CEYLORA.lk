@@ -5,6 +5,9 @@ import { siteConfig } from "@/config/site";
 import { assetPath } from "@/lib/assets";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { StoreProvider } from "@/context/StoreContext";
+import { CartDrawer } from "@/components/CartDrawer";
+import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -87,9 +90,13 @@ export default function RootLayout({
       className={`${cormorant.variable} ${cinzel.variable} ${jakarta.variable}`}
     >
       <body className="bg-espresso text-cream font-sans antialiased selection:bg-gold/30 selection:text-cream">
-        <Navbar />
-        <main id="main-content">{children}</main>
-        <Footer />
+        <StoreProvider>
+          <Navbar />
+          <main id="main-content">{children}</main>
+          <Footer />
+          <CartDrawer />
+          <FloatingWhatsAppButton />
+        </StoreProvider>
       </body>
     </html>
   );

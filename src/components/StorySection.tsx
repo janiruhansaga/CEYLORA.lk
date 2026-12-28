@@ -123,13 +123,8 @@ export function StorySection() {
     <section
       id="story"
       ref={sectionRef}
-      className="relative bg-cream text-espresso py-24 sm:py-32 lg:py-36 overflow-hidden"
+      className="relative bg-cream text-espresso pt-14 pb-24 sm:pt-20 sm:pb-32 lg:pt-24 lg:pb-36 overflow-hidden"
     >
-      {/* Subtle warm editorial top hairline accent */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent"
-      />
 
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Editorial Heritage Intro */}
