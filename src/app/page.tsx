@@ -1,4 +1,5 @@
 import { HeroSection } from "@/components/HeroSection";
+import { AtmosphericClouds } from "@/components/AtmosphericClouds";
 import { StorySection } from "@/components/StorySection";
 import { FragranceSection } from "@/components/FragranceSection";
 import { BoutiqueStoreSection } from "@/components/BoutiqueStoreSection";
@@ -12,6 +13,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <AtmosphericClouds variant="hero-transition" />
       <StorySection />
       <FragranceSection />
       <BoutiqueStoreSection />

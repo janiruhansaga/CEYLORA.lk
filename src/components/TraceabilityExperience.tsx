@@ -142,9 +142,9 @@ export function TraceabilityExperience() {
                 individual production batch records as they are issued.
               </p>
 
-              {/* Product Identity Summary Cards */}
-              <div className="trace-hero-reveal mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-gold/20 pt-7">
-                <div className="border border-gold/15 bg-espresso/75 p-3.5">
+              {/* Product Identity Glass Cards */}
+              <div className="trace-hero-reveal mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-white/15 pt-7">
+                <div className="glass-frosted rounded-2xl p-3.5">
                   <p className="text-[9px] uppercase tracking-[0.24em] text-gold-light">
                     House
                   </p>
@@ -152,7 +152,7 @@ export function TraceabilityExperience() {
                     CEYLORA
                   </p>
                 </div>
-                <div className="border border-gold/15 bg-espresso/75 p-3.5">
+                <div className="glass-frosted rounded-2xl p-3.5">
                   <p className="text-[9px] uppercase tracking-[0.24em] text-gold-light">
                     Edition
                   </p>
@@ -160,7 +160,7 @@ export function TraceabilityExperience() {
                     Signature
                   </p>
                 </div>
-                <div className="border border-gold/15 bg-espresso/75 p-3.5">
+                <div className="glass-frosted rounded-2xl p-3.5">
                   <p className="text-[9px] uppercase tracking-[0.24em] text-gold-light">
                     Concentration
                   </p>
@@ -168,7 +168,7 @@ export function TraceabilityExperience() {
                     Eau de Parfum
                   </p>
                 </div>
-                <div className="border border-gold/15 bg-espresso/75 p-3.5">
+                <div className="glass-frosted rounded-2xl p-3.5">
                   <p className="text-[9px] uppercase tracking-[0.24em] text-gold-light">
                     Volume
                   </p>
@@ -179,7 +179,7 @@ export function TraceabilityExperience() {
 
             {/* Product Photography */}
             <div className="lg:col-span-5">
-              <div className="trace-hero-reveal relative aspect-[4/3] w-full overflow-hidden border border-gold/25 bg-espresso shadow-[0_28px_80px_rgba(0,0,0,0.6)]">
+              <div className="trace-hero-reveal relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-white/20 bg-espresso shadow-[0_28px_80px_rgba(0,0,0,0.6)]">
                 <Image
                   src={assetPath("/images/packaging-luxury.webp")}
                   alt="CEYLORA Signature 30ml Eau de Parfum bottle and warm-cream cotton presentation box"
@@ -205,7 +205,7 @@ export function TraceabilityExperience() {
         className="bg-espresso py-16 sm:py-20 border-b border-gold/15"
       >
         <div className="mx-auto max-w-5xl px-6 lg:px-10">
-          <div className="border border-gold/25 bg-espresso-deep/75 p-7 sm:p-10">
+          <div className="liquid-glass rounded-3xl p-7 sm:p-10">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <p className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-gold-light">

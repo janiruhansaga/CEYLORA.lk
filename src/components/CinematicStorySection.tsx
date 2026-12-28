@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { editorialChapters } from "@/data/ceylora";
 import { assetPath } from "@/lib/assets";
+import { AtmosphericClouds } from "@/components/AtmosphericClouds";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,7 +21,6 @@ export function CinematicStorySection() {
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const ctx = gsap.context(() => {
-        // Opening banner reveal
         gsap.from(".cinema-opener-reveal", {
           y: 30,
           opacity: 0,
@@ -36,7 +36,6 @@ export function CinematicStorySection() {
           },
         });
 
-        // Parallax backgrounds & masked text per chapter
         const chapters = gsap.utils.toArray<HTMLElement>(".cinema-chapter");
         chapters.forEach((chapter) => {
           const bgImg = chapter.querySelector(".cinema-parallax-bg");
@@ -90,7 +89,7 @@ export function CinematicStorySection() {
       className="relative bg-espresso-deep text-cream overflow-hidden"
     >
       {/* Cinnamon Bark Texture Transition Ribbon */}
-      <div className="relative h-28 sm:h-36 w-full overflow-hidden border-y border-gold/20">
+      <div className="relative h-28 sm:h-36 w-full overflow-hidden border-y border-white/15">
         <Image
           src={assetPath("/images/macro-cinnamon-alt.webp")}
           alt="Cinnamon bark natural texture interlude"
@@ -100,7 +99,7 @@ export function CinematicStorySection() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-espresso-deep via-espresso/55 to-espresso-deep" />
         <div className="relative z-10 flex h-full items-center justify-center px-6 text-center">
-          <p className="font-serif italic text-lg sm:text-2xl text-sand/95 tracking-wide">
+          <p className="glass-frosted rounded-full px-6 py-2.5 font-serif italic text-base sm:text-xl text-cream tracking-wide">
             &ldquo;Take a little piece of Ceylon with you...&rdquo;
           </p>
         </div>
@@ -109,7 +108,7 @@ export function CinematicStorySection() {
       {/* Section Master Title */}
       <div className="cinema-opener-trigger mx-auto max-w-5xl px-6 py-20 sm:py-28 text-center">
         <p className="cinema-opener-reveal text-[11px] uppercase tracking-[0.36em] text-gold-light">
-          Editorial Campaign · Sri Lanka
+          Editorial Campaign &middot; Sri Lanka
         </p>
         <h2 className="cinema-opener-reveal mt-5 font-serif text-4xl sm:text-6xl lg:text-7xl font-light leading-[1.06] text-cream">
           Take a Little Piece of Ceylon With You.
@@ -117,29 +116,28 @@ export function CinematicStorySection() {
         <div className="cinema-opener-reveal mx-auto mt-8 h-px w-20 bg-gold/60" />
       </div>
 
-      {/* Three Full-Bleed Visual Storytelling Chapters */}
+      {/* Three Full-Bleed Visual Storytelling Chapters with Frosted Glass Editorial Cards */}
       <div className="space-y-4 sm:space-y-6">
         {editorialChapters.map((chapter) => {
           const alignmentClasses =
             chapter.align === "right"
-              ? "lg:ml-auto lg:text-right lg:items-end"
+              ? "lg:ml-auto lg:text-right"
               : chapter.align === "center"
-              ? "mx-auto text-center items-center"
-              : "lg:mr-auto lg:text-left lg:items-start";
+              ? "mx-auto text-center"
+              : "lg:mr-auto lg:text-left";
 
           const gradientDirection =
             chapter.align === "right"
-              ? "bg-gradient-to-l from-espresso-deep/90 via-espresso-deep/55 to-espresso-deep/20"
+              ? "bg-gradient-to-l from-espresso-deep/85 via-espresso-deep/45 to-espresso-deep/15"
               : chapter.align === "center"
-              ? "bg-[radial-gradient(circle_at_center,rgba(24,15,11,0.78)_0%,rgba(24,15,11,0.52)_58%,rgba(24,15,11,0.82)_100%)]"
-              : "bg-gradient-to-r from-espresso-deep/90 via-espresso-deep/55 to-espresso-deep/20";
+              ? "bg-[radial-gradient(circle_at_center,rgba(22,15,10,0.68)_0%,rgba(22,15,10,0.42)_58%,rgba(22,15,10,0.75)_100%)]"
+              : "bg-gradient-to-r from-espresso-deep/85 via-espresso-deep/45 to-espresso-deep/15";
 
           return (
             <article
               key={chapter.id}
               className="cinema-chapter relative min-h-[78svh] sm:min-h-[86svh] w-full overflow-hidden flex items-center"
             >
-              {/* Parallax Full-Bleed Landscape Photography */}
               <div className="cinema-parallax-bg absolute inset-0 will-change-transform">
                 <Image
                   src={chapter.image}
@@ -150,28 +148,23 @@ export function CinematicStorySection() {
                 />
               </div>
 
-              {/* Atmospheric Cinema Scrim */}
               <div
                 aria-hidden="true"
                 className={`absolute inset-0 ${gradientDirection}`}
               />
 
-              {/* Subtle Top & Bottom Cinematic Frame Lines */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-espresso-deep/70 to-transparent"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-espresso-deep/70 to-transparent"
+              {/* Subtle Atmospheric Fog Drift Across Lower Chapter Horizon */}
+              <AtmosphericClouds
+                variant="section-fog-bottom"
+                className="opacity-35"
               />
 
-              {/* Editorial Overlay Copy */}
-              <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 lg:px-10">
+              {/* Frosted Glass Editorial Panel */}
+              <div className="relative z-20 mx-auto w-full max-w-7xl px-6 py-24 lg:px-10">
                 <div
-                  className={`flex max-w-2xl flex-col ${alignmentClasses}`}
+                  className={`glass-frosted max-w-2xl rounded-3xl p-7 sm:p-10 ${alignmentClasses}`}
                 >
-                  <p className="cinema-text-reveal inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.34em] text-gold-light">
+                  <p className="cinema-text-reveal inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.32em] text-gold-light">
                     <span className="font-serif text-base text-gold">
                       Chapter {chapter.chapter}
                     </span>
@@ -179,15 +172,15 @@ export function CinematicStorySection() {
                     <span>{chapter.eyebrow}</span>
                   </p>
 
-                  <h3 className="cinema-text-reveal mt-5 font-serif text-3xl sm:text-5xl lg:text-[3.5rem] font-light leading-[1.1] text-cream">
+                  <h3 className="cinema-text-reveal mt-4 font-serif text-3xl sm:text-5xl font-light leading-[1.1] text-cream">
                     {chapter.headline}
                   </h3>
 
-                  <p className="cinema-text-reveal mt-6 text-sm sm:text-base leading-relaxed text-cream/85 font-light max-w-xl">
+                  <p className="cinema-text-reveal mt-5 text-sm sm:text-base leading-relaxed text-cream/90 font-light">
                     {chapter.body}
                   </p>
 
-                  <p className="cinema-text-reveal mt-7 border-t border-gold/30 pt-5 font-serif italic text-xl sm:text-2xl text-sand">
+                  <p className="cinema-text-reveal mt-6 border-t border-white/20 pt-5 font-serif italic text-xl sm:text-2xl text-sand">
                     &ldquo;{chapter.quote}&rdquo;
                   </p>
                 </div>

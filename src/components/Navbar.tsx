@@ -42,14 +42,15 @@ export function Navbar() {
 
   return (
     <>
-      <header
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ease-out ${
-          solidHeader
-            ? "liquid-glass-strong border-x-0 border-t-0 py-3.5"
-            : "bg-gradient-to-b from-espresso-deep/80 via-espresso-deep/35 to-transparent py-6"
-        }`}
-      >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 lg:px-10">
+      {/* Floating Detached Transparent Glass Navigation Bar */}
+      <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+        <div
+          className={`pointer-events-auto mx-auto flex max-w-7xl items-center justify-between gap-5 rounded-full px-5 sm:px-7 transition-all duration-500 ease-out ${
+            solidHeader
+              ? "glass-nav-scrolled py-3"
+              : "glass-nav-floating py-3.5"
+          }`}
+        >
           {/* Brand Wordmark */}
           <Link
             href="/"
@@ -57,15 +58,15 @@ export function Navbar() {
             className="group shrink-0 flex flex-col items-start focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/70 rounded-sm"
             aria-label="CEYLORA — The Soul of Ceylon, Home"
           >
-            <span className="font-display text-xl sm:text-2xl tracking-[0.26em] text-cream transition-colors duration-300 group-hover:text-gold-light whitespace-nowrap">
+            <span className="font-display text-lg sm:text-xl tracking-[0.28em] text-cream transition-colors duration-300 group-hover:text-gold-light whitespace-nowrap">
               {siteConfig.brandName}
             </span>
-            <span className="mt-0.5 text-[9px] tracking-[0.3em] uppercase text-gold/85 hidden sm:block whitespace-nowrap">
+            <span className="mt-0.5 text-[8px] tracking-[0.32em] uppercase text-gold-light/85 hidden sm:block whitespace-nowrap">
               {siteConfig.mainTagline}
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Single-Line Navigation */}
           <nav
             aria-label="Primary Navigation"
             className="hidden lg:flex items-center gap-5 xl:gap-7"
@@ -91,13 +92,13 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Desktop Cart Bag & Subtle CTA + Mobile Trigger */}
-          <div className="flex shrink-0 items-center gap-3">
+          {/* Right Controls: Frosted Bag Pill + Mobile Menu Button */}
+          <div className="flex shrink-0 items-center gap-2.5">
             <button
               type="button"
               onClick={() => setCartOpen(true)}
               aria-label={`Open Demo Boutique Bag (${itemCount} items)`}
-              className="liquid-glass-pill whitespace-nowrap relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-cream hover:border-gold/70 hover:text-gold-light transition-all cursor-pointer"
+              className="glass-frosted whitespace-nowrap inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-cream hover:border-gold/70 hover:text-gold-light transition-all cursor-pointer"
             >
               <ShoppingBag className="h-3.5 w-3.5 text-gold-light" />
               <span className="hidden sm:inline">Bag</span>
@@ -106,29 +107,25 @@ export function Navbar() {
               </span>
             </button>
 
-            <Link
-              href="/traceability"
-              className="hidden 2xl:inline-flex whitespace-nowrap items-center gap-2 rounded-full border border-gold/40 px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-gold-light transition-all duration-300 hover:border-gold hover:bg-gold/10 hover:text-cream"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-              QR Story
-            </Link>
-
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex lg:hidden items-center justify-center p-2 text-cream/90 hover:text-gold-light transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold"
+              className="inline-flex lg:hidden items-center justify-center rounded-full border border-white/20 bg-white/10 p-2 text-cream hover:text-gold-light transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
             >
-              {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {mobileOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Full-Screen Luxury Drawer */}
+      {/* Mobile Full-Screen Frosted Glass Drawer */}
       <div
         id="mobile-navigation-drawer"
         aria-hidden={!mobileOpen}
@@ -139,22 +136,22 @@ export function Navbar() {
         }`}
       >
         <div
-          className="absolute inset-0 bg-espresso-deep/98 backdrop-blur-xl"
+          className="absolute inset-0 bg-espresso-deep/92 backdrop-blur-2xl"
           onClick={() => setMobileOpen(false)}
         />
         <div className="relative z-10 flex h-full flex-col justify-between px-8 pt-28 pb-10">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.35em] text-gold/80 mb-6">
+            <p className="text-[10px] uppercase tracking-[0.35em] text-gold-light/85 mb-6">
               Fragrance of Sri Lanka
             </p>
-            <nav aria-label="Mobile Navigation" className="flex flex-col gap-5">
+            <nav aria-label="Mobile Navigation" className="flex flex-col gap-4">
               {siteConfig.navigation.map((item, idx) => (
                 <Link
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
                   style={{
-                    transitionDelay: mobileOpen ? `${idx * 45}ms` : "0ms",
+                    transitionDelay: mobileOpen ? `${idx * 42}ms` : "0ms",
                   }}
                   className={`font-serif text-3xl sm:text-4xl font-light tracking-[0.06em] text-cream/95 hover:text-gold-light transition-all duration-500 ${
                     mobileOpen
@@ -168,19 +165,14 @@ export function Navbar() {
             </nav>
           </div>
 
-          <div className="border-t border-gold/20 pt-6">
-            <p className="font-serif italic text-lg text-sand/90">
+          <div className="glass-frosted rounded-2xl p-5">
+            <p className="font-serif italic text-lg text-cream">
               &ldquo;{siteConfig.quote}&rdquo;
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-5 text-[11px] uppercase tracking-[0.2em] text-cream/65">
+            <div className="mt-3 flex flex-wrap items-center gap-4 text-[11px] uppercase tracking-[0.18em] text-sand/85">
               <span>{siteConfig.contact.location}</span>
-              <span className="h-1 w-1 rounded-full bg-gold/60" />
-              <a
-                href={`mailto:${siteConfig.contact.conciergeEmail}`}
-                className="hover:text-gold-light transition-colors"
-              >
-                {siteConfig.contact.conciergeEmail}
-              </a>
+              <span className="h-1 w-1 rounded-full bg-gold" />
+              <span>WhatsApp: {siteConfig.contact.whatsappDisplay}</span>
             </div>
           </div>
         </div>

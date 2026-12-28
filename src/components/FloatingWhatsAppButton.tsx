@@ -28,13 +28,13 @@ export function FloatingWhatsAppButton() {
         </button>
       )}
 
-      {/* Floating Liquid Glass WhatsApp Concierge Pill */}
+      {/* Floating Liquid Glass WhatsApp Concierge Pill (High Contrast Over Both Dark & Cream/Cloud Areas) */}
       <a
         href={whatsappConciergeHref}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Chat and order on WhatsApp ${siteConfig.contact.whatsappDisplay}`}
-        className="liquid-glass-pill group inline-flex items-center gap-3 rounded-full px-4 py-3 text-cream transition-all duration-300 hover:border-gold/75 hover:scale-[1.03]"
+        className="liquid-glass-strong group inline-flex items-center gap-3 rounded-full border-gold/40 px-4 py-2.5 text-cream transition-all duration-300 hover:border-gold/80 hover:scale-[1.03]"
       >
         <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366]/20 border border-[#25D366]/55 text-[#4ADE80] transition-colors group-hover:bg-[#25D366]/30">
           <MessageCircle className="h-4 w-4" />

@@ -88,8 +88,8 @@ export function SustainabilitySection() {
               traceability that honor Sri Lanka&apos;s agricultural future.
             </p>
 
-            {/* Editorial Manifesto Box */}
-            <div className="sustain-reveal mt-8 border-l-2 border-cinnamon bg-cream-deep/75 px-6 py-5">
+            {/* Editorial Manifesto Glass Box */}
+            <div className="sustain-reveal mt-8 liquid-glass-light rounded-2xl border-l-2 border-l-cinnamon px-6 py-5">
               <p className="font-serif italic text-xl text-espresso leading-relaxed">
                 &ldquo;Respect for the grower, fidelity to the land, and
                 restraint in how we craft every vessel.&rdquo;
@@ -103,7 +103,7 @@ export function SustainabilitySection() {
           {/* Authentic Agricultural Photography Composition */}
           <div className="lg:col-span-6">
             <div className="sustain-reveal relative">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-sand/40 shadow-[0_24px_65px_rgba(36,23,17,0.14)] group">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-sand/40 shadow-[0_24px_65px_rgba(33,23,16,0.14)] group">
                 <Image
                   src={assetPath("/images/sustainability-community.webp")}
                   alt="Bundles of freshly hand-rolled Sri Lankan Ceylon cinnamon quills drying naturally on handwoven reed mats in golden sunlight"
@@ -111,24 +111,21 @@ export function SustainabilitySection() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
                 />
-              </div>
-
-              {/* Subtle Overlapping Heritage Craft Caption Strip */}
-              <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-espresso/15 pt-4 text-[11px] uppercase tracking-[0.22em] text-espresso/65">
-                <span>Sun-Dried Ceylon Cinnamon Bundles</span>
-                <span className="text-cinnamon">Traditional Estate Drying</span>
+                <div className="absolute bottom-4 left-4 glass-frosted rounded-full px-4 py-1.5 text-[10px] uppercase tracking-[0.22em] text-cream">
+                  Traditional Estate Sun-Drying &middot; Sri Lanka
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Five Core Commitments Grid */}
+        {/* Five Core Commitments Frosted Glass Grid */}
         <div className="sustain-pillars-trigger mt-20 sm:mt-24 border-t border-espresso/12 pt-14">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {sustainabilityPillars.map((pillar) => (
               <article
                 key={pillar.number}
-                className="sustain-pillar-card flex flex-col justify-between border border-espresso/12 bg-cream-deep/45 p-7 transition-all duration-400 hover:border-cinnamon/45 hover:bg-cream-deep/80"
+                className="sustain-pillar-card liquid-glass-light rounded-2xl flex flex-col justify-between p-7 transition-all duration-400 hover:-translate-y-0.5 hover:border-cinnamon/40"
               >
                 <div>
                   <span className="font-serif text-2xl text-cinnamon">
@@ -137,7 +134,7 @@ export function SustainabilitySection() {
                   <h3 className="mt-3 font-serif text-2xl font-normal text-espresso leading-snug">
                     {pillar.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-espresso/75 font-light">
+                  <p className="mt-3 text-sm leading-relaxed text-espresso/78 font-light">
                     {pillar.description}
                   </p>
                 </div>
@@ -146,7 +143,7 @@ export function SustainabilitySection() {
             ))}
 
             {/* 6th Balancing Card: Agricultural Craft Close-Up */}
-            <div className="sustain-pillar-card relative min-h-[260px] overflow-hidden border border-espresso/12 group">
+            <div className="sustain-pillar-card relative min-h-[260px] overflow-hidden rounded-2xl border border-espresso/12 group shadow-[0_18px_45px_rgba(33,23,16,0.12)]">
               <Image
                 src={assetPath("/images/harvest-craft-alt.webp")}
                 alt="Sri Lankan cinnamon master artisan preparing authentic cinnamon bark in a sunlit rural workshop"
@@ -155,11 +152,11 @@ export function SustainabilitySection() {
                 className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-espresso-deep/85 via-espresso-deep/25 to-transparent" />
-              <div className="absolute bottom-6 inset-x-6 text-cream">
-                <p className="text-[10px] uppercase tracking-[0.28em] text-gold-light">
+              <div className="absolute bottom-5 inset-x-5 glass-frosted rounded-2xl p-4 text-cream">
+                <p className="text-[10px] uppercase tracking-[0.26em] text-gold-light">
                   Living Craftsmanship
                 </p>
-                <p className="mt-1.5 font-serif text-xl font-light leading-snug">
+                <p className="mt-1 font-serif text-lg font-light leading-snug">
                   Preserving the timeless skill of Sri Lankan cinnamon peelers.
                 </p>
               </div>

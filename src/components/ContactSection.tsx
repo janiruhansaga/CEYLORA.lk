@@ -193,27 +193,27 @@ export function ContactSection() {
           </div>
         </div>
 
-        {/* Six Partner Segments Strip */}
+        {/* Six Partner Segments Glass Strip */}
         <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {partnershipSegments.map((segment) => (
             <div
               key={segment.title}
-              className="border border-gold/15 bg-espresso-soft/40 p-5 transition-colors duration-300 hover:border-gold/45"
+              className="liquid-glass rounded-2xl p-5 transition-all duration-300 hover:border-gold/50 hover:-translate-y-0.5"
             >
               <h3 className="font-serif text-xl text-cream font-normal">
                 {segment.title}
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-sand/70 font-light">
+              <p className="mt-2 text-xs leading-relaxed text-sand/75 font-light">
                 {segment.description}
               </p>
             </div>
           ))}
         </div>
 
-        {/* Main Split: Form + Direct Desk & Social */}
-        <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
+        {/* Main Split: Glass Form + Direct Desk & Social */}
+        <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Partnership Form */}
-          <div className="lg:col-span-7 border border-gold/20 bg-espresso-deep/65 p-7 sm:p-10">
+          <div className="lg:col-span-7 liquid-glass rounded-3xl p-7 sm:p-10">
             <h3 className="font-display text-lg tracking-[0.2em] text-cream uppercase">
               Partnership Enquiry
             </h3>
@@ -448,7 +448,7 @@ export function ContactSection() {
 
           {/* Direct House Contact & Configurable Social Media */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-8">
-            <div className="border border-gold/20 bg-espresso-soft/35 p-7 sm:p-9">
+            <div className="liquid-glass rounded-3xl p-7 sm:p-9">
               <p className="text-[11px] uppercase tracking-[0.3em] text-gold-light">
                 Maison CEYLORA Desk
               </p>
@@ -522,7 +522,7 @@ export function ContactSection() {
             </div>
 
             {/* Configurable Social Media Channels */}
-            <div className="border border-gold/20 bg-espresso-soft/35 p-7 sm:p-9">
+            <div className="liquid-glass rounded-3xl p-7 sm:p-9">
               <p className="text-[11px] uppercase tracking-[0.3em] text-gold-light">
                 Follow the Journey
               </p>
