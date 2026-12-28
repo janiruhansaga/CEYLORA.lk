@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { sustainabilityPillars } from "@/data/ceylora";
+import { assetPath } from "@/lib/assets";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -104,7 +105,7 @@ export function SustainabilitySection() {
             <div className="sustain-reveal relative">
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-sand/40 shadow-[0_24px_65px_rgba(36,23,17,0.14)] group">
                 <Image
-                  src="/images/sustainability-community.webp"
+                  src={assetPath("/images/sustainability-community.webp")}
                   alt="Bundles of freshly hand-rolled Sri Lankan Ceylon cinnamon quills drying naturally on handwoven reed mats in golden sunlight"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -147,7 +148,7 @@ export function SustainabilitySection() {
             {/* 6th Balancing Card: Agricultural Craft Close-Up */}
             <div className="sustain-pillar-card relative min-h-[260px] overflow-hidden border border-espresso/12 group">
               <Image
-                src="/images/harvest-craft-alt.webp"
+                src={assetPath("/images/harvest-craft-alt.webp")}
                 alt="Sri Lankan cinnamon master artisan preparing authentic cinnamon bark in a sunlit rural workshop"
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"

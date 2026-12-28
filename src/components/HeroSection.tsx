@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { assetPath } from "@/lib/assets";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -175,7 +176,7 @@ export function HeroSection() {
           className="hidden md:block absolute -left-24 -bottom-16 w-[380px] h-[460px] opacity-[0.22] mix-blend-lighten select-none"
         >
           <Image
-            src="/images/macro-cinnamon-alt.webp"
+            src={assetPath("/images/macro-cinnamon-alt.webp")}
             alt=""
             fill
             sizes="380px"
@@ -190,7 +191,7 @@ export function HeroSection() {
           className="hidden lg:block absolute -right-14 bottom-4 w-[320px] h-[420px] opacity-[0.3] mix-blend-lighten select-none"
         >
           <Image
-            src="/images/macro-cinnamon.webp"
+            src={assetPath("/images/macro-cinnamon.webp")}
             alt=""
             fill
             sizes="320px"
@@ -323,7 +324,7 @@ export function HeroSection() {
             {/* Bottle Floating Stage */}
             <div className="animate-bottle-float relative aspect-[3/4] w-full overflow-hidden rounded-t-[190px] bg-espresso shadow-[0_32px_90px_rgba(0,0,0,0.68)]">
               <Image
-                src="/images/bottle-studio.webp"
+                src={assetPath("/images/bottle-studio.webp")}
                 alt="CEYLORA Signature 30ml Eau de Parfum glass bottle filled with warm amber fragrance resting on espresso travertine stone"
                 fill
                 priority

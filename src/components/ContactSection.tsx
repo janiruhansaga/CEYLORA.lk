@@ -26,7 +26,11 @@ interface SubmissionFeedback {
   type: "success" | "error";
   message: string;
   referenceId?: string;
+  mailtoHref?: string;
 }
+
+const CONTACT_ENDPOINT =
+  process.env.NEXT_PUBLIC_CONTACT_ENDPOINT?.trim() || "";
 
 const initialFormState: FormState = {
   name: "",
@@ -83,34 +87,67 @@ export function ContactSection() {
     }
 
     setSubmitting(true);
+    const referenceId = `CEY-${Date.now().toString(36).toUpperCase()}`;
+
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-
-      const payload = await response.json();
-
-      if (!response.ok) {
-        if (payload?.errors) {
-          setFieldErrors(payload.errors);
-        }
-        setFeedback({
-          type: "error",
-          message:
-            payload?.error ||
-            "We could not submit your enquiry right now. Please review your details and try again.",
+      if (CONTACT_ENDPOINT) {
+        const response = await fetch(CONTACT_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            referenceId,
+            ...form,
+          }),
         });
+
+        if (!response.ok) {
+          setFeedback({
+            type: "error",
+            message:
+              "We could not submit your enquiry right now. Please try again or email our partnerships desk directly.",
+          });
+          return;
+        }
+
+        setFeedback({
+          type: "success",
+          message:
+            "Thank you. Your partnership enquiry has been delivered to the CEYLORA partnerships desk.",
+          referenceId,
+        });
+        setForm(initialFormState);
+        setFieldErrors({});
         return;
       }
+
+      const subject = `[CEYLORA Partnership · ${referenceId}] ${form.partnershipType} — ${form.businessName.trim()}`;
+      const bodyLines = [
+        `Reference: ${referenceId}`,
+        `Name: ${form.name.trim()}`,
+        `Business: ${form.businessName.trim()}`,
+        `Email: ${form.email.trim()}`,
+        form.phone.trim() ? `Phone: ${form.phone.trim()}` : null,
+        `Partnership Type: ${form.partnershipType}`,
+        "",
+        "Enquiry Details:",
+        form.message.trim(),
+      ]
+        .filter((line): line is string => line !== null)
+        .join("\n");
+
+      const mailtoHref = `mailto:${siteConfig.contact.partnershipsEmail}?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(bodyLines)}`;
 
       setFeedback({
         type: "success",
         message:
-          payload?.message ||
-          "Thank you. Your partnership enquiry has been recorded by the CEYLORA team.",
-        referenceId: payload?.referenceId,
+          "Your partnership enquiry draft is ready. Click below to send it directly to our partnerships desk via your email client.",
+        referenceId,
+        mailtoHref,
       });
       setForm(initialFormState);
       setFieldErrors({});
@@ -206,6 +243,15 @@ export function ContactSection() {
                     <p className="mt-1.5 text-xs uppercase tracking-[0.2em] text-gold-light">
                       Reference: {feedback.referenceId}
                     </p>
+                  )}
+                  {feedback.mailtoHref && (
+                    <a
+                      href={feedback.mailtoHref}
+                      className="mt-3 inline-flex items-center gap-1.5 border border-gold/50 bg-gold/15 px-4 py-2 text-xs uppercase tracking-[0.2em] text-cream hover:bg-gold hover:text-espresso-deep transition-colors"
+                    >
+                      Send via Email Client
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
                   )}
                 </div>
               </div>

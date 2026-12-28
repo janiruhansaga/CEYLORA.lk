@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Cinzel, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
+import { assetPath } from "@/lib/assets";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
       "More than a perfume... A piece of Sri Lanka. Discover CEYLORA Signature 30ml Eau de Parfum crafted around authentic Ceylon cinnamon.",
     images: [
       {
-        url: "/images/packaging-luxury.webp",
+        url: assetPath("/images/packaging-luxury.webp"),
         width: 1152,
         height: 864,
         alt: "CEYLORA Signature 30ml Eau de Parfum and warm-cream luxury presentation box",
@@ -65,7 +66,7 @@ export const metadata: Metadata = {
     title: "CEYLORA — The Soul of Ceylon",
     description:
       "More than a perfume... A piece of Sri Lanka. Luxury fragrance inspired by authentic Ceylon cinnamon.",
-    images: ["/images/packaging-luxury.webp"],
+    images: [assetPath("/images/packaging-luxury.webp")],
   },
 };
 

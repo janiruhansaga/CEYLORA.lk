@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { editorialChapters } from "@/data/ceylora";
+import { assetPath } from "@/lib/assets";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -91,7 +92,7 @@ export function CinematicStorySection() {
       {/* Cinnamon Bark Texture Transition Ribbon */}
       <div className="relative h-28 sm:h-36 w-full overflow-hidden border-y border-gold/20">
         <Image
-          src="/images/macro-cinnamon-alt.webp"
+          src={assetPath("/images/macro-cinnamon-alt.webp")}
           alt="Cinnamon bark natural texture interlude"
           fill
           sizes="100vw"

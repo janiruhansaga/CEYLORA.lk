@@ -1,5 +1,4 @@
-import fs from "fs";
-import path from "path";
+import batchesFile from "../../data/batches.json";
 
 export interface BatchRecord {
   batchCode: string;
@@ -41,15 +40,8 @@ export function isValidBatchCodeFormat(code: string): boolean {
 }
 
 export function readBatchRegistry(): BatchRecord[] {
-  try {
-    const filePath = path.join(process.cwd(), "data", "batches.json");
-    if (!fs.existsSync(filePath)) return [];
-    const content = fs.readFileSync(filePath, "utf-8");
-    const parsed = JSON.parse(content) as BatchRegistryFile;
-    return Array.isArray(parsed.batches) ? parsed.batches : [];
-  } catch {
-    return [];
-  }
+  const parsed = batchesFile as BatchRegistryFile;
+  return Array.isArray(parsed.batches) ? parsed.batches : [];
 }
 
 export function lookupBatchCode(rawCode: string): BatchLookupResult {

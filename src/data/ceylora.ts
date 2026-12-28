@@ -1,3 +1,5 @@
+import { assetPath } from "@/lib/assets";
+
 export interface ProductionStage {
   number: string;
   title: string;
@@ -46,7 +48,7 @@ export const productionStages: ProductionStage[] = [
     description: "Ethically sourced Ceylon cinnamon.",
     detail:
       "Hand-selected true Cinnamomum verum quills harvested by skilled growers in Sri Lanka's historic southern spice estates, honoring generations of botanical stewardship.",
-    image: "/images/plantation-heritage.webp",
+    image: assetPath("/images/plantation-heritage.webp"),
     imageAlt:
       "Sunlit Sri Lankan Ceylon cinnamon plantation terraced across misty emerald hills at golden hour",
   },
@@ -58,7 +60,7 @@ export const productionStages: ProductionStage[] = [
       "Carefully combining cinnamon, vanilla, citrus, and woody fragrance notes.",
     detail:
       "True Ceylon cinnamon's delicate sweet-spiced warmth is woven with velvety vanilla, sunlit citrus zest, and resinous woods to create an unmistakable signature accord.",
-    image: "/images/macro-cinnamon-alt.webp",
+    image: assetPath("/images/macro-cinnamon-alt.webp"),
     imageAlt:
       "Macro view of multi-layered authentic Ceylon cinnamon quills and warm terracotta spice powder",
   },
@@ -70,7 +72,7 @@ export const productionStages: ProductionStage[] = [
       "Transforming carefully selected ingredients into a refined fragrance.",
     detail:
       "Small-batch formulation and patient maturation allow each botanical note to harmonize smoothly, yielding luminous depth and enduring warmth on the skin.",
-    image: "/images/harvest-craft.webp",
+    image: assetPath("/images/harvest-craft.webp"),
     imageAlt:
       "Sri Lankan cinnamon artisan carefully peeling fine inner bark in warm golden morning light",
   },
@@ -82,7 +84,7 @@ export const productionStages: ProductionStage[] = [
       "Quality and safety testing according to the brand's verified standards.",
     detail:
       "Every production batch is reviewed for olfactory consistency, stability, and safety documentation before release, maintaining disciplined quality control without compromise.",
-    image: "/images/harvest-craft-alt.webp",
+    image: assetPath("/images/harvest-craft-alt.webp"),
     imageAlt:
       "Artisanal inspection and preparation of hand-rolled Ceylon cinnamon bundles in a sunlit Sri Lankan workshop",
   },
@@ -94,7 +96,7 @@ export const productionStages: ProductionStage[] = [
       "Presenting the fragrance in elegant, eco-conscious luxury packaging.",
     detail:
       "Housed in a weighty 30ml crystal glass flacon with a brushed muted-gold cap and textured warm-cream cotton presentation box bearing individual QR traceability.",
-    image: "/images/packaging-luxury.webp",
+    image: assetPath("/images/packaging-luxury.webp"),
     imageAlt:
       "CEYLORA 30ml amber glass perfume bottle alongside its warm-cream cotton rigid box and Ceylon cinnamon sticks",
   },
@@ -109,7 +111,7 @@ export const fragranceNotes: FragranceNote[] = [
     botanical: "Cinnamomum verum · Sri Lanka",
     description:
       "Delicate, honeyed, and softly spiced—distinctly refined compared to sharper cassia. The radiant soul of the composition.",
-    image: "/images/macro-cinnamon.webp",
+    image: assetPath("/images/macro-cinnamon.webp"),
     imageAlt:
       "Macro photography of authentic paper-thin rolled Ceylon cinnamon quills and fine cinnamon powder",
     accentColor: "#9B4F2E",
@@ -122,7 +124,7 @@ export const fragranceNotes: FragranceNote[] = [
     botanical: "Cured Vanilla Pod & Orchid",
     description:
       "Silky, balsamic sweetness that wraps the spicy cinnamon heart in a lingering, golden-hour embrace.",
-    image: "/images/macro-vanilla.webp",
+    image: assetPath("/images/macro-vanilla.webp"),
     imageAlt:
       "Close-up luxury photography of dark cured vanilla bean pods split open beside a warm-cream vanilla orchid",
     accentColor: "#DCC9AE",
@@ -135,7 +137,7 @@ export const fragranceNotes: FragranceNote[] = [
     botanical: "Sunlit Tropical Zest",
     description:
       "A bright, sparkling opening reminiscent of morning sunlight breaking over Ceylon's dew-washed botanical groves.",
-    image: "/images/macro-citrus.webp",
+    image: assetPath("/images/macro-citrus.webp"),
     imageAlt:
       "Moody macro photography of glistening golden citrus slices against dark espresso slate",
     accentColor: "#B89A62",
@@ -148,7 +150,7 @@ export const fragranceNotes: FragranceNote[] = [
     botanical: "Warm Woods & Amber Resin",
     description:
       "Grounded, resinous timber notes that lend structure, poise, and quiet sophistication long after the first impression.",
-    image: "/images/macro-woody.webp",
+    image: assetPath("/images/macro-woody.webp"),
     imageAlt:
       "Macro photography of aged warm cedarwood shavings and glistening golden amber resin droplets on volcanic stone",
     accentColor: "#A94E32",
@@ -186,7 +188,7 @@ export const editorialChapters: EditorialChapter[] = [
     headline: "Where Golden Sunlight Meets Mist-Draped Hills",
     body: "Across the verdant slopes of Sri Lanka, monsoon rain and equatorial sun nurture a botanical treasure known to ancient mariners as true cinnamon—sweeter, softer, and infinitely more nuanced than any other spice on earth.",
     quote: "Born in the warm earth and emerald hills of Ceylon.",
-    image: "/images/ceylon-landscape-1.webp",
+    image: assetPath("/images/ceylon-landscape-1.webp"),
     imageAlt:
       "Sweeping golden-hour view across Sri Lanka's emerald highlands and mist-kissed mountain ridges",
     align: "left",
@@ -198,7 +200,7 @@ export const editorialChapters: EditorialChapter[] = [
     headline: "Harvested by Hand, Guided by Living Heritage",
     body: "In quiet shaded courtyards, artisans still peel each paper-thin layer of inner bark by hand—preserving centuries-old Sri Lankan craftsmanship that turns raw nature into quiet poetry.",
     quote: "Every quill carries the memory of human hands and golden dawn.",
-    image: "/images/ceylon-landscape-2.webp",
+    image: assetPath("/images/ceylon-landscape-2.webp"),
     imageAlt:
       "Golden sunbeams piercing a misty palm-lined Sri Lankan tropical spice garden overlooking terraced hills",
     align: "right",
@@ -210,7 +212,7 @@ export const editorialChapters: EditorialChapter[] = [
     headline: "Take a Little Piece of Ceylon With You",
     body: "Whether discovered on a coastal retreat in Galle, gifted across oceans, or worn as your daily signature, CEYLORA distills the warmth, hospitality, and timeless grace of Sri Lanka into 30ml of liquid amber.",
     quote: "More than a perfume... A piece of Sri Lanka.",
-    image: "/images/packaging-luxury.webp",
+    image: assetPath("/images/packaging-luxury.webp"),
     imageAlt:
       "CEYLORA 30ml amber bottle and warm-cream textured presentation box illuminated by warm architectural sunlight",
     align: "center",

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -11,7 +12,6 @@ import {
   CheckCircle2,
   Compass,
   Leaf,
-  Loader2,
   Package,
   QrCode,
   Search,
@@ -19,26 +19,35 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import type { BatchLookupResult } from "@/lib/traceability";
+import {
+  lookupBatchCode,
+  type BatchLookupResult,
+} from "@/lib/traceability";
 import { fragranceNotes, productionStages } from "@/data/ceylora";
 import { siteConfig } from "@/config/site";
+import { assetPath } from "@/lib/assets";
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface TraceabilityExperienceProps {
-  initialBatchCode?: string;
-  initialLookup?: BatchLookupResult | null;
-}
+export function TraceabilityExperience() {
+  const searchParams = useSearchParams();
+  const initialQueryBatch = searchParams.get("batch")?.trim() ?? "";
 
-export function TraceabilityExperience({
-  initialBatchCode = "",
-  initialLookup = null,
-}: TraceabilityExperienceProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [batchInput, setBatchInput] = useState(initialBatchCode);
-  const [lookup, setLookup] = useState<BatchLookupResult | null>(initialLookup);
-  const [loading, setLoading] = useState(false);
+  const [batchInput, setBatchInput] = useState(initialQueryBatch);
+  const [lookup, setLookup] = useState<BatchLookupResult | null>(() =>
+    initialQueryBatch ? lookupBatchCode(initialQueryBatch) : null
+  );
   const [requestError, setRequestError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const queryBatch = searchParams.get("batch")?.trim() ?? "";
+    if (queryBatch) {
+      setBatchInput(queryBatch);
+      setLookup(lookupBatchCode(queryBatch));
+      setRequestError(null);
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     const root = containerRef.current;
@@ -54,6 +63,7 @@ export function TraceabilityExperience({
           duration: 0.9,
           stagger: 0.12,
           ease: "power3.out",
+          clearProps: "transform,opacity",
         });
 
         const blocks = gsap.utils.toArray<HTMLElement>(".trace-scroll-block");
@@ -80,7 +90,7 @@ export function TraceabilityExperience({
     return () => mm.revert();
   }, []);
 
-  const handleVerify = async (e: FormEvent) => {
+  const handleVerify = (e: FormEvent) => {
     e.preventDefault();
     setRequestError(null);
 
@@ -91,28 +101,8 @@ export function TraceabilityExperience({
       return;
     }
 
-    setLoading(true);
-    try {
-      const res = await fetch(
-        `/api/traceability?batch=${encodeURIComponent(trimmed)}`,
-        { cache: "no-store" }
-      );
-      const data = (await res.json()) as BatchLookupResult & { error?: string };
-
-      if (!res.ok && !data.normalizedCode) {
-        setRequestError(
-          data.error || "Unable to verify batch code at this time."
-        );
-        return;
-      }
-      setLookup(data);
-    } catch {
-      setRequestError(
-        "A network error interrupted batch verification. Please try again."
-      );
-    } finally {
-      setLoading(false);
-    }
+    const result = lookupBatchCode(trimmed);
+    setLookup(result);
   };
 
   return (
@@ -191,7 +181,7 @@ export function TraceabilityExperience({
             <div className="lg:col-span-5">
               <div className="trace-hero-reveal relative aspect-[4/3] w-full overflow-hidden border border-gold/25 bg-espresso shadow-[0_28px_80px_rgba(0,0,0,0.6)]">
                 <Image
-                  src="/images/packaging-luxury.webp"
+                  src={assetPath("/images/packaging-luxury.webp")}
                   alt="CEYLORA Signature 30ml Eau de Parfum bottle and warm-cream cotton presentation box"
                   fill
                   priority
@@ -200,7 +190,7 @@ export function TraceabilityExperience({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-espresso-deep/75 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-cream/90">
-                  <span>CEYLORA Signature · 30ml</span>
+                  <span>CEYLORA Signature &middot; 30ml</span>
                   <span className="text-gold-light">Sri Lanka</span>
                 </div>
               </div>
@@ -230,7 +220,7 @@ export function TraceabilityExperience({
                 </h2>
               </div>
               <span className="text-[10px] uppercase tracking-[0.24em] text-sand/60 border border-gold/20 px-3 py-1.5 self-start">
-                QR Ready · /traceability/[batchId]
+                QR Ready &middot; /traceability?batch=CODE
               </span>
             </div>
 
@@ -262,19 +252,9 @@ export function TraceabilityExperience({
               </div>
               <button
                 type="submit"
-                disabled={loading}
-                className="btn-luxury-primary inline-flex items-center justify-center gap-2 border border-gold bg-gold/15 px-7 py-3.5 text-xs uppercase tracking-[0.24em] text-cream hover:text-espresso-deep font-medium disabled:opacity-60 cursor-pointer"
+                className="btn-luxury-primary inline-flex items-center justify-center gap-2 border border-gold bg-gold/15 px-7 py-3.5 text-xs uppercase tracking-[0.24em] text-cream hover:text-espresso-deep font-medium cursor-pointer"
               >
-                <span className="inline-flex items-center gap-2">
-                  {loading ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      Checking Registry
-                    </>
-                  ) : (
-                    "Check Batch Record"
-                  )}
-                </span>
+                <span>Check Batch Record</span>
               </button>
             </form>
 
@@ -408,7 +388,7 @@ export function TraceabilityExperience({
             <div className="lg:col-span-6">
               <p className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.3em] text-cinnamon font-medium">
                 <Compass className="h-4 w-4" />
-                01 · Ceylon Cinnamon Origin
+                01 &middot; Ceylon Cinnamon Origin
               </p>
               <h2 className="mt-3 font-serif text-3xl sm:text-5xl font-light text-espresso leading-tight">
                 True Cinnamomum Verum from Sri Lanka
@@ -416,10 +396,10 @@ export function TraceabilityExperience({
               <p className="mt-5 text-sm sm:text-base leading-relaxed text-espresso/80 font-light">
                 Native to Sri Lanka, authentic Ceylon cinnamon is treasured
                 across fine perfumery for its refined, warm-sweet aromatic
-                profile—markedly softer and more layered than common cassia.
-                Grown in humid tropical soils nourished by coastal breezes and
-                golden equatorial sun, each harvest reflects the microclimate of
-                Ceylon.
+                profile&mdash;markedly softer and more layered than common
+                cassia. Grown in humid tropical soils nourished by coastal
+                breezes and golden equatorial sun, each harvest reflects the
+                microclimate of Ceylon.
               </p>
               <div className="mt-6 border-t border-espresso/15 pt-5 grid grid-cols-2 gap-4 text-xs">
                 <div>
@@ -444,7 +424,7 @@ export function TraceabilityExperience({
             <div className="lg:col-span-6">
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-sand/40 shadow-[0_20px_50px_rgba(36,23,17,0.12)]">
                 <Image
-                  src="/images/plantation-heritage.webp"
+                  src={assetPath("/images/plantation-heritage.webp")}
                   alt="Sri Lankan Ceylon cinnamon plantation bathed in golden morning sunlight"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -460,7 +440,7 @@ export function TraceabilityExperience({
               <div>
                 <p className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.3em] text-cinnamon font-medium">
                   <Sparkles className="h-4 w-4" />
-                  02 · Ingredient Journey
+                  02 &middot; Ingredient Journey
                 </p>
                 <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-light text-espresso">
                   The Botanical Accord Inside Every 30ml Bottle
@@ -485,7 +465,7 @@ export function TraceabilityExperience({
                   </div>
                   <div className="p-5">
                     <p className="text-[10px] uppercase tracking-[0.24em] text-cinnamon">
-                      {note.role} · {note.character}
+                      {note.role} &middot; {note.character}
                     </p>
                     <h3 className="mt-1.5 font-display text-sm tracking-[0.16em] text-espresso">
                       {note.name}
@@ -502,7 +482,7 @@ export function TraceabilityExperience({
           {/* Sourcing & Production Journey Timeline */}
           <div className="trace-scroll-block border-t border-espresso/12 pt-16">
             <p className="text-[11px] uppercase tracking-[0.3em] text-cinnamon font-medium">
-              03 · Sourcing &amp; Production Journey
+              03 &middot; Sourcing &amp; Production Journey
             </p>
             <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-light text-espresso">
               Five Verified Stages from Harvest to Presentation
@@ -539,7 +519,7 @@ export function TraceabilityExperience({
             <article className="border border-espresso/12 bg-cream-deep/50 p-8">
               <p className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-cinnamon font-medium">
                 <Package className="h-4 w-4" />
-                04 · Packaging Information
+                04 &middot; Packaging Information
               </p>
               <h3 className="mt-3 font-serif text-3xl font-light text-espresso">
                 Eco-Conscious Luxury Vessel
@@ -553,7 +533,7 @@ export function TraceabilityExperience({
               </p>
               <div className="mt-6 relative aspect-[16/10] w-full overflow-hidden">
                 <Image
-                  src="/images/bottle-studio.webp"
+                  src={assetPath("/images/bottle-studio.webp")}
                   alt="CEYLORA 30ml crystal glass flacon with warm amber Eau de Parfum"
                   fill
                   sizes="(max-width: 1024px) 100vw, 45vw"
@@ -565,7 +545,7 @@ export function TraceabilityExperience({
             <article className="border border-espresso/12 bg-cream-deep/50 p-8">
               <p className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-cinnamon font-medium">
                 <Leaf className="h-4 w-4" />
-                05 · Sustainability &amp; Community
+                05 &middot; Sustainability &amp; Community
               </p>
               <h3 className="mt-3 font-serif text-3xl font-light text-espresso">
                 Rooted in Ceylon. Growing Together.
@@ -579,7 +559,7 @@ export function TraceabilityExperience({
               </p>
               <div className="mt-6 relative aspect-[16/10] w-full overflow-hidden">
                 <Image
-                  src="/images/sustainability-community.webp"
+                  src={assetPath("/images/sustainability-community.webp")}
                   alt="Hand-tied Ceylon cinnamon bundles drying naturally on woven mats in Sri Lanka"
                   fill
                   sizes="(max-width: 1024px) 100vw, 45vw"

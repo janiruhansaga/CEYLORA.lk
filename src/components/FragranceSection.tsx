@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Check, Sparkles } from "lucide-react";
 import { fragranceNotes, productHighlights } from "@/data/ceylora";
+import { assetPath } from "@/lib/assets";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -96,7 +97,7 @@ export function FragranceSection() {
                   }`}
                 >
                   <Image
-                    src="/images/bottle-studio.webp"
+                    src={assetPath("/images/bottle-studio.webp")}
                     alt="CEYLORA Signature 30ml Eau de Parfum warm amber perfume bottle"
                     fill
                     sizes="(max-width: 1024px) 100vw, 48vw"
@@ -113,7 +114,7 @@ export function FragranceSection() {
                   }`}
                 >
                   <Image
-                    src="/images/packaging-luxury.webp"
+                    src={assetPath("/images/packaging-luxury.webp")}
                     alt="CEYLORA Signature 30ml perfume bottle alongside its warm-cream luxury rigid box and Ceylon cinnamon sticks"
                     fill
                     sizes="(max-width: 1024px) 100vw, 48vw"

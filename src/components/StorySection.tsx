@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { productionStages } from "@/data/ceylora";
+import { assetPath } from "@/lib/assets";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -167,7 +168,7 @@ export function StorySection() {
           <figure className="story-diptych-frame lg:col-span-7 group">
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-sand/40">
               <Image
-                src="/images/plantation-heritage.webp"
+                src={assetPath("/images/plantation-heritage.webp")}
                 alt="Golden-hour sunrise across a lush Southern Sri Lankan Ceylon cinnamon plantation"
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
@@ -183,7 +184,7 @@ export function StorySection() {
           <figure className="story-diptych-frame lg:col-span-5 lg:mt-14 group">
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-sand/40">
               <Image
-                src="/images/harvest-craft.webp"
+                src={assetPath("/images/harvest-craft.webp")}
                 alt="Sri Lankan cinnamon peeler delicately hand-stripping the thin inner bark of Ceylon cinnamon"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"

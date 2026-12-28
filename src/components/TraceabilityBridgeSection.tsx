@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, QrCode, ShieldCheck } from "lucide-react";
+import { assetPath } from "@/lib/assets";
 
 export function TraceabilityBridgeSection() {
   const router = useRouter();
@@ -97,7 +98,7 @@ export function TraceabilityBridgeSection() {
           <div className="lg:col-span-5">
             <div className="relative aspect-[4/3] w-full overflow-hidden border border-gold/25 bg-espresso-deep shadow-[0_24px_70px_rgba(0,0,0,0.5)] group">
               <Image
-                src="/images/packaging-luxury.webp"
+                src={assetPath("/images/packaging-luxury.webp")}
                 alt="CEYLORA 30ml Eau de Parfum bottle and cream cotton rigid box prepared for QR traceability"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
