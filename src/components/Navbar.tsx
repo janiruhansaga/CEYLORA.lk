@@ -8,12 +8,13 @@ import { siteConfig } from "@/config/site";
 import { useStore } from "@/context/StoreContext";
 
 const PRIMARY_NAV = [
-  { label: "Home", href: "/#home" },
-  { label: "Our Story", href: "/#story" },
-  { label: "The Fragrance", href: "/#fragrance" },
+  { label: "Home", href: "/" },
+  { label: "Our Story", href: "/story" },
+  { label: "The Fragrance", href: "/fragrance" },
+  { label: "Store", href: "/store" },
   { label: "Traceability", href: "/traceability" },
-  { label: "Sustainability", href: "/#sustainability" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Sustainability", href: "/sustainability" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 function CeyloraLotusIcon({ className = "h-5 w-7" }: { className?: string }) {
@@ -96,12 +97,14 @@ function TikTokIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
 }
 
 export function Navbar() {
-  const pathname = usePathname();
+  const pathname = usePathname() || "/";
+  const normalizedPath =
+    pathname === "/" ? "/" : pathname.replace(/\/+$/, "") || "/";
   const { itemCount, setCartOpen } = useStore();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const isHome = pathname === "/";
+  const isHome = normalizedPath === "/";
 
   useEffect(() => {
     const onScroll = () => {
@@ -130,7 +133,7 @@ export function Navbar() {
 
   const getSocialHref = (id: "facebook" | "instagram" | "tiktok") => {
     const found = siteConfig.social.find((s) => s.id === id);
-    return found?.url || "/#contact";
+    return found?.url || "/contact";
   };
 
   return (
@@ -138,7 +141,7 @@ export function Navbar() {
       {/* Floating Detached Liquid Glass Pill Navigation Bar */}
       <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
         <div
-          className={`pointer-events-auto mx-auto flex max-w-[1380px] items-center justify-between gap-4 rounded-full px-5 sm:px-7 transition-all duration-500 ease-out ${
+          className={`pointer-events-auto mx-auto flex max-w-[1380px] items-center justify-between gap-3 rounded-full px-5 sm:px-7 transition-all duration-500 ease-out ${
             solidHeader
               ? "glass-nav-scrolled py-2.5"
               : "glass-nav-floating py-2.5 sm:py-3"
@@ -157,21 +160,22 @@ export function Navbar() {
             </span>
           </Link>
 
-          {/* Center: Single-Line Navigation Links matching Reference UI */}
+          {/* Center: Single-Line Navigation Links to Dedicated Pages */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-2 xl:gap-5"
+            className="hidden lg:flex items-center gap-1.5 xl:gap-3.5"
           >
             {PRIMARY_NAV.map((item) => {
               const isActive =
-                (item.href === "/traceability" &&
-                  pathname.startsWith("/traceability")) ||
-                (item.href === "/#home" && pathname === "/");
+                item.href === "/"
+                  ? normalizedPath === "/"
+                  : normalizedPath === item.href ||
+                    normalizedPath.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.label}
                   href={item.href}
-                  className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12px] tracking-[0.04em] transition-all duration-300 ${
+                  className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[12px] tracking-[0.04em] transition-all duration-300 ${
                     isActive
                       ? "bg-white/[0.14] border border-gold-light/35 text-cream font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] inline-flex items-center gap-1.5"
                       : "text-cream/85 hover:text-gold-light hover:bg-white/[0.06]"
@@ -229,7 +233,7 @@ export function Navbar() {
 
             {/* Partner With Us Liquid Glass Pill CTA */}
             <Link
-              href="/#contact"
+              href="/contact"
               className="hidden sm:inline-flex items-center gap-2 rounded-full border border-gold-light/40 bg-white/[0.08] px-4 py-2 text-[12px] tracking-[0.04em] text-cream hover:border-gold-light/80 hover:bg-gold/20 hover:text-cream transition-all duration-300 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] whitespace-nowrap"
             >
               <Handshake className="h-3.5 w-3.5 text-gold-light" />
@@ -292,17 +296,6 @@ export function Navbar() {
                   {item.label}
                 </Link>
               ))}
-              <Link
-                href="/#sustainability"
-                onClick={() => setMobileOpen(false)}
-                className={`font-serif text-3xl sm:text-4xl font-light tracking-[0.05em] text-cream/95 hover:text-gold-light transition-all duration-500 ${
-                  mobileOpen
-                    ? "translate-y-0 opacity-100"
-                    : "translate-y-4 opacity-0"
-                }`}
-              >
-                Sustainability
-              </Link>
             </nav>
           </div>
 

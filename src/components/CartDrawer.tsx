@@ -195,7 +195,7 @@ export function CartDrawer() {
                   </p>
                   <div className="mt-7 flex flex-col gap-2.5 w-full max-w-xs">
                     <Link
-                      href="/#boutique"
+                      href="/store"
                       onClick={() => setCartOpen(false)}
                       className="btn-luxury-primary rounded-xl border border-gold bg-gold/15 py-3 text-xs uppercase tracking-[0.22em] text-cream hover:text-espresso-deep"
                     >

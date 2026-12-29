@@ -59,12 +59,13 @@ export const siteConfig = {
     },
   ] as SocialLinkConfig[],
   navigation: [
-    { label: "Home", href: "/#home" },
-    { label: "Our Story", href: "/#story" },
-    { label: "The Fragrance", href: "/#fragrance" },
-    { label: "Boutique", href: "/#boutique" },
+    { label: "Home", href: "/" },
+    { label: "Our Story", href: "/story" },
+    { label: "The Fragrance", href: "/fragrance" },
+    { label: "Store", href: "/store" },
     { label: "Gift Card", href: "/gift-card" },
     { label: "Traceability", href: "/traceability" },
-    { label: "Contact", href: "/#contact" },
+    { label: "Sustainability", href: "/sustainability" },
+    { label: "Contact", href: "/contact" },
   ],
 } as const;
