@@ -16,7 +16,7 @@ export default function HomePage() {
       <AtmosphericClouds variant="hero-transition" />
       <StorySection />
       <FragranceSection />
-      <BoutiqueStoreSection />
+      <BoutiqueStoreSection previewOnly />
       <GiftCardBuilderSection />
       <CinematicStorySection />
       <TraceabilityBridgeSection />

@@ -83,7 +83,7 @@ export function Footer() {
               </li>
             </ul>
             <Link
-              href="/#contact"
+              href="/contact"
               className="mt-5 inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.22em] text-gold-light hover:text-cream transition-colors"
             >
               Partnership Enquiries

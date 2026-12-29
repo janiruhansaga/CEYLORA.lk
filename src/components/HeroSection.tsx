@@ -260,7 +260,7 @@ export function HeroSection() {
             {/* Primary & Secondary Liquid Glass Pill CTAs */}
             <div className="mt-7 flex flex-col sm:flex-row items-center gap-3.5 w-full sm:w-auto">
               <Link
-                href="#fragrance"
+                href="/fragrance"
                 className="liquid-gold-cta w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-espresso-deep"
               >
                 <span>Discover the Fragrance</span>
@@ -268,7 +268,7 @@ export function HeroSection() {
               </Link>
 
               <Link
-                href="#story"
+                href="/story"
                 className="liquid-glass-surface w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-cream hover:border-gold-light/65 hover:bg-white/[0.14] transition-all duration-300"
               >
                 <span>Our Story</span>
@@ -489,9 +489,14 @@ export function HeroSection() {
         <div className="hidden sm:block w-36" aria-hidden="true" />
 
         {/* Center: Mouse Scroll Indicator */}
-        <Link
-          href="#story"
-          className="group mx-auto sm:mx-0 flex flex-col items-center gap-1.5 text-cream/90 hover:text-gold-light transition-colors"
+        <button
+          type="button"
+          onClick={() =>
+            document
+              .getElementById("story")
+              ?.scrollIntoView({ behavior: "smooth" })
+          }
+          className="group mx-auto sm:mx-0 flex flex-col items-center gap-1.5 text-cream/90 hover:text-gold-light transition-colors cursor-pointer"
         >
           <span className="flex h-7 w-4.5 items-start justify-center rounded-full border border-cream/70 bg-espresso/25 backdrop-blur-sm p-1">
             <span className="h-1.5 w-1 rounded-full bg-cream animate-bounce" />
@@ -500,15 +505,15 @@ export function HeroSection() {
             Scroll to explore
           </span>
           <ChevronDown className="h-3.5 w-3.5 text-cream/80 -mt-1 transition-transform duration-300 group-hover:translate-y-0.5" />
-        </Link>
+        </button>
 
-        {/* Bottom-Right: Liquid Glass Explore More Pill */}
+        {/* Bottom-Right: Liquid Glass Explore More Pill -> Dedicated Store Page */}
         <Link
-          href="#boutique"
+          href="/store"
           className="hidden sm:inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[11.5px] font-medium tracking-[0.04em] text-espresso bg-cream/75 hover:bg-cream/92 border border-gold/45 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_10px_28px_rgba(33,23,16,0.16)] transition-all duration-300 hover:-translate-y-0.5"
         >
           <Sparkles className="h-3.5 w-3.5 text-cinnamon" />
-          <span>Explore More</span>
+          <span>Explore Store</span>
           <ArrowRight className="h-3.5 w-3.5 text-cinnamon" />
         </Link>
       </div>

@@ -262,11 +262,11 @@ export function FragranceSection() {
 
             <div className="fragrance-showcase-reveal mt-8 flex flex-col sm:flex-row gap-3.5">
               <Link
-                href="#boutique"
+                href="/store"
                 className="btn-luxury-primary rounded-full inline-flex items-center justify-center gap-2 border border-gold bg-gold/20 px-7 py-3.5 text-xs uppercase tracking-[0.22em] text-cream hover:text-espresso-deep font-medium"
               >
                 <span className="inline-flex items-center gap-2">
-                  Explore Demo Boutique
+                  Shop Boutique Store
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
               </Link>
