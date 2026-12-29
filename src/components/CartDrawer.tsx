@@ -6,6 +6,8 @@ import Link from "next/link";
 import {
   ArrowLeft,
   CheckCircle2,
+  Download,
+  FileText,
   Gift,
   MessageCircle,
   Minus,
@@ -22,6 +24,8 @@ import {
 } from "@/context/StoreContext";
 import { formatLkr } from "@/data/store";
 import { siteConfig } from "@/config/site";
+import { InvoiceCardModal } from "@/components/InvoiceCardModal";
+import type { InvoiceOrderSnapshot } from "@/lib/invoiceCanvas";
 
 const initialCustomer: OrderCustomerDetails = {
   fullName: "",
@@ -47,31 +51,30 @@ export function CartDrawer() {
   const [customer, setCustomer] =
     useState<OrderCustomerDetails>(initialCustomer);
   const [formError, setFormError] = useState<string | null>(null);
-  const [placedOrder, setPlacedOrder] = useState<{
-    orderId: string;
-    whatsappUrl: string;
-    totalLkr: number;
-  } | null>(null);
+  const [invoiceOrder, setInvoiceOrder] = useState<InvoiceOrderSnapshot | null>(
+    null
+  );
+  const [invoiceModalOpen, setInvoiceModalOpen] = useState(false);
 
   useEffect(() => {
     if (!cartOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setCartOpen(false);
+      if (e.key === "Escape" && !invoiceModalOpen) setCartOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
     };
-  }, [cartOpen, setCartOpen]);
+  }, [cartOpen, invoiceModalOpen, setCartOpen]);
 
   useEffect(() => {
-    if (!cartOpen && step === "confirmed") {
+    if (!cartOpen && !invoiceModalOpen && step === "confirmed") {
       setStep("bag");
     }
-  }, [cartOpen, step]);
+  }, [cartOpen, invoiceModalOpen, step]);
 
   const handlePlaceOrder = (e: FormEvent) => {
     e.preventDefault();
@@ -103,16 +106,31 @@ export function CartDrawer() {
     );
     const whatsappUrl = buildWhatsAppLink(messageText);
 
-    setPlacedOrder({
+    const snapshot: InvoiceOrderSnapshot = {
       orderId,
+      issuedAtIso: new Date().toISOString(),
+      items: items.map((it) => ({ ...it })),
+      subtotalLkr,
+      customer: { ...customer },
       whatsappUrl,
-      totalLkr: subtotalLkr,
-    });
+    };
+
+    setInvoiceOrder(snapshot);
     setStep("confirmed");
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    setInvoiceModalOpen(true);
+  };
+
+  const handleClearAndDone = () => {
+    clearCart();
+    setCustomer(initialCustomer);
+    setInvoiceOrder(null);
+    setInvoiceModalOpen(false);
+    setStep("bag");
+    setCartOpen(false);
   };
 
   return (
+    <>
     <div
       aria-hidden={!cartOpen}
       className={`fixed inset-0 z-50 transition-all duration-400 ${
@@ -223,7 +241,11 @@ export function CartDrawer() {
                           alt={item.name}
                           fill
                           sizes="80px"
-                          className="object-cover"
+                          className={
+                            item.image.includes("/bottles/")
+                              ? "object-contain p-1"
+                              : "object-cover"
+                          }
                         />
                       </div>
 
@@ -433,46 +455,48 @@ export function CartDrawer() {
             </form>
           )}
 
-          {step === "confirmed" && placedOrder && (
+          {step === "confirmed" && invoiceOrder && (
             <div className="flex flex-col items-center text-center py-8 space-y-5">
-              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-gold/50 bg-gold/15 text-gold-light">
+              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-gold-light/55 bg-gold/15 text-gold-light shadow-[0_0_32px_rgba(226,184,102,0.28)]">
                 <CheckCircle2 className="h-8 w-8" />
               </span>
               <div>
                 <p className="text-[10px] uppercase tracking-[0.28em] text-gold-light">
-                  Demo Order Reference
+                  Demo Order Confirmed
                 </p>
                 <p className="mt-1 font-mono text-lg tracking-[0.14em] text-cream">
-                  {placedOrder.orderId}
+                  {invoiceOrder.orderId}
                 </p>
                 <p className="mt-2 text-xs text-sand/80 max-w-xs mx-auto leading-relaxed">
-                  WhatsApp has been prepared with your complete CEYLORA order (
-                  <strong>{formatLkr(placedOrder.totalLkr)}</strong>) addressed
-                  to <strong>{siteConfig.contact.whatsappDisplay}</strong>.
+                  Your luxury CEYLORA invoice card (
+                  <strong>{formatLkr(invoiceOrder.subtotalLkr)}</strong>) is
+                  ready to download as a PNG and share on WhatsApp (
+                  <strong>{siteConfig.contact.whatsappDisplay}</strong>).
                 </p>
               </div>
 
+              <button
+                type="button"
+                onClick={() => setInvoiceModalOpen(true)}
+                className="liquid-gold-cta w-full rounded-full py-3.5 px-5 text-xs uppercase tracking-[0.2em] text-espresso-deep font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Download className="h-4 w-4" />
+                <span>View &amp; Download Invoice (PNG)</span>
+              </button>
+
               <a
-                href={placedOrder.whatsappUrl}
+                href={invoiceOrder.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-luxury-primary w-full rounded-xl border border-gold bg-gold/20 py-3.5 text-xs uppercase tracking-[0.22em] text-cream hover:text-espresso-deep font-medium"
+                className="liquid-glass-surface w-full rounded-full py-3.5 px-5 text-xs uppercase tracking-[0.2em] text-cream hover:border-gold-light/70 hover:text-gold-light font-medium inline-flex items-center justify-center gap-2 transition-all"
               >
-                <span className="inline-flex items-center justify-center gap-2">
-                  <MessageCircle className="h-4 w-4" />
-                  Open Order in WhatsApp
-                </span>
+                <MessageCircle className="h-4 w-4 text-gold-light" />
+                <span>Open Order in WhatsApp</span>
               </a>
 
               <button
                 type="button"
-                onClick={() => {
-                  clearCart();
-                  setCustomer(initialCustomer);
-                  setPlacedOrder(null);
-                  setStep("bag");
-                  setCartOpen(false);
-                }}
+                onClick={handleClearAndDone}
                 className="text-xs uppercase tracking-[0.2em] text-sand/65 hover:text-gold-light transition-colors cursor-pointer"
               >
                 Clear Bag &amp; Continue Browsing
@@ -497,22 +521,22 @@ export function CartDrawer() {
               <button
                 type="button"
                 onClick={() => setStep("checkout")}
-                className="btn-luxury-primary w-full rounded-xl border border-gold bg-gold/20 py-3.5 text-xs uppercase tracking-[0.24em] text-cream hover:text-espresso-deep font-medium cursor-pointer"
+                className="liquid-gold-cta w-full rounded-full py-3.5 px-5 text-xs uppercase tracking-[0.2em] text-espresso-deep font-semibold cursor-pointer"
               >
                 <span className="inline-flex items-center justify-center gap-2">
-                  <MessageCircle className="h-4 w-4" />
-                  Proceed to WhatsApp Order
+                  <FileText className="h-4 w-4" />
+                  Checkout &amp; Generate Invoice
                 </span>
               </button>
             ) : (
               <button
                 type="submit"
                 form="whatsapp-checkout-form"
-                className="btn-luxury-primary w-full rounded-xl border border-gold bg-gold/20 py-3.5 text-xs uppercase tracking-[0.24em] text-cream hover:text-espresso-deep font-medium cursor-pointer"
+                className="liquid-gold-cta w-full rounded-full py-3.5 px-5 text-xs uppercase tracking-[0.18em] text-espresso-deep font-semibold cursor-pointer"
               >
                 <span className="inline-flex items-center justify-center gap-2">
-                  <MessageCircle className="h-4 w-4" />
-                  Send Order via WhatsApp ({siteConfig.contact.whatsappLocal})
+                  <Download className="h-4 w-4" />
+                  Place Demo Order &amp; Get Invoice Card
                 </span>
               </button>
             )}
@@ -520,5 +544,13 @@ export function CartDrawer() {
         )}
       </aside>
     </div>
+
+    {/* Luxury Card-Style Invoice Preview & PNG Downloader Modal */}
+    <InvoiceCardModal
+      order={invoiceModalOpen ? invoiceOrder : null}
+      onClose={() => setInvoiceModalOpen(false)}
+      onClearAndClose={handleClearAndDone}
+    />
+    </>
   );
 }
