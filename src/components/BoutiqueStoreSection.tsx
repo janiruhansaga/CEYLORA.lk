@@ -20,7 +20,7 @@ import { siteConfig } from "@/config/site";
 type StoreFilter = "all" | "fragrance" | "gift-set";
 
 function ProductCard({ product }: { product: StoreProduct }) {
-  const { addProduct, setCartOpen } = useStore();
+  const { addProduct, setCartOpen, openCheckout } = useStore();
   const [qty, setQty] = useState(1);
   const [giftWrap, setGiftWrap] = useState(true);
   const [justAdded, setJustAdded] = useState(false);
@@ -30,19 +30,6 @@ function ProductCard({ product }: { product: StoreProduct }) {
     setJustAdded(true);
     window.setTimeout(() => setJustAdded(false), 1600);
   };
-
-  const quickWhatsAppUrl = buildWhatsAppLink(
-    [
-      `*CEYLORA — Boutique Instant Order*`,
-      `Product: *${product.name}* (${product.edition})`,
-      `SKU: ${product.sku}`,
-      `Quantity: ${qty}`,
-      `Complimentary Gift Wrap: ${giftWrap ? "Yes" : "No"}`,
-      `Estimated Total: *${formatLkr(product.priceLkr * qty)}*`,
-      ``,
-      `Hello CEYLORA, I would like to place an order for the above item.`,
-    ].join("\n")
-  );
 
   return (
     <article className="liquid-glass-surface group flex flex-col justify-between overflow-hidden rounded-3xl transition-all duration-500 hover:border-gold-light/60 hover:-translate-y-1">
@@ -190,15 +177,17 @@ function ProductCard({ product }: { product: StoreProduct }) {
           </button>
 
           <div className="grid grid-cols-2 gap-2">
-            <a
-              href={quickWhatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/18 bg-white/[0.06] py-2.5 text-[10px] uppercase tracking-[0.16em] text-cream/90 hover:border-gold-light/65 hover:text-gold-light transition-colors"
+            <button
+              type="button"
+              onClick={() => {
+                addProduct(product, qty, giftWrap);
+                openCheckout();
+              }}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/18 bg-white/[0.06] py-2.5 text-[10px] uppercase tracking-[0.16em] text-cream/90 hover:border-gold-light/65 hover:text-gold-light transition-colors cursor-pointer"
             >
               <MessageCircle className="h-3.5 w-3.5 text-gold-light" />
               WhatsApp Buy
-            </a>
+            </button>
             <button
               type="button"
               onClick={() => {

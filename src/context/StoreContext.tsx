@@ -49,6 +49,9 @@ interface StoreContextValue {
   subtotalLkr: number;
   cartOpen: boolean;
   setCartOpen: (open: boolean) => void;
+  startInCheckout: boolean;
+  openCheckout: () => void;
+  clearCheckoutIntent: () => void;
   toastMessage: string | null;
   addProduct: (
     product: StoreProduct,
@@ -75,52 +78,82 @@ export function buildWhatsAppOrderMessage(
   orderId: string,
   items: CartItem[],
   subtotalLkr: number,
-  customer: OrderCustomerDetails
+  customer: OrderCustomerDetails,
+  issuedDateLabel?: string
 ): string {
+  const dateStr =
+    issuedDateLabel ||
+    new Intl.DateTimeFormat("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    }).format(new Date());
+
   const lines: string[] = [
-    `*CEYLORA — The Soul of Ceylon*`,
-    `Demo Boutique Order Request`,
-    `Order Ref: *${orderId}*`,
+    `✨ *CEYLORA — THE SOUL OF CEYLON* ✨`,
+    `🧾 *OFFICIAL BOUTIQUE ORDER INVOICE*`,
+    `━━━━━━━━━━━━━━━━━━━━━━`,
+    `🔖 *Invoice Ref:* ${orderId}`,
+    `📅 *Date:* ${dateStr}`,
+    `🏷️ *Status:* Demo Order Confirmed`,
+    `━━━━━━━━━━━━━━━━━━━━━━`,
     ``,
-    `*Order Summary:*`,
+    `🛍️ *ORDERED EDITIONS:*`,
   ];
 
   items.forEach((item, idx) => {
     lines.push(
-      `${idx + 1}. *${item.name}* (${item.subtitle}) × ${item.quantity} — ${formatLkr(
+      `${idx + 1}. *${item.name}*`,
+      `   ${item.subtitle} · SKU: ${item.sku}`,
+      `   Qty: ×${item.quantity} × ${formatLkr(item.unitPriceLkr)} = *${formatLkr(
         item.unitPriceLkr * item.quantity
-      )}`
+      )}*`
     );
     if (item.giftWrap) {
-      lines.push(`   • Complimentary Luxury Gift Wrap: Yes`);
+      lines.push(`   ✦ Complimentary Luxury Gift Wrap Included`);
     }
     if (item.kind === "gift-card" && item.giftCardMeta) {
       const m = item.giftCardMeta;
-      lines.push(`   • Card Style: ${m.themeName}`);
-      lines.push(`   • Format: ${m.deliveryFormat}`);
-      lines.push(`   • Occasion: ${m.occasion}`);
-      lines.push(`   • To: ${m.recipientName} | From: ${m.senderName}`);
+      lines.push(`   ✦ Card Style: ${m.themeName} (${m.deliveryFormat})`);
+      lines.push(`   ✦ Occasion: ${m.occasion}`);
+      lines.push(`   ✦ To: ${m.recipientName} | From: ${m.senderName}`);
       if (m.message.trim()) {
-        lines.push(`   • Message: "${m.message.trim()}"`);
+        lines.push(`   ✦ Note: "${m.message.trim()}"`);
       }
     }
   });
 
-  lines.push(``);
-  lines.push(`*Estimated Total:* ${formatLkr(subtotalLkr)}`);
-  lines.push(``);
-  lines.push(`*Customer Details:*`);
-  lines.push(`• Name: ${customer.fullName.trim()}`);
-  lines.push(`• Phone: ${customer.phone.trim()}`);
-  lines.push(`• Delivery: ${customer.deliveryMethod}`);
+  lines.push(
+    ``,
+    `━━━━━━━━━━━━━━━━━━━━━━`,
+    `Subtotal: ${formatLkr(subtotalLkr)}`,
+    `Luxury Gift Presentation: *COMPLIMENTARY*`,
+    `💰 *ESTIMATED TOTAL: ${formatLkr(subtotalLkr)}*`,
+    `━━━━━━━━━━━━━━━━━━━━━━`,
+    ``,
+    `👤 *CLIENT & DELIVERY DETAILS:*`,
+    `• *Name:* ${customer.fullName.trim()}`,
+    `• *WhatsApp / Phone:* ${customer.phone.trim()}`,
+    `• *Delivery:* ${customer.deliveryMethod}`
+  );
+
   if (customer.address.trim()) {
-    lines.push(`• Address / City: ${customer.address.trim()}`);
+    lines.push(`• *Address / City:* ${customer.address.trim()}`);
+  } else if (customer.deliveryMethod === "Boutique Pickup") {
+    lines.push(`• *Pickup:* CEYLORA Studio · Colombo, Sri Lanka`);
   }
   if (customer.note.trim()) {
-    lines.push(`• Note: ${customer.note.trim()}`);
+    lines.push(`• *Client Note:* "${customer.note.trim()}"`);
   }
-  lines.push(``);
-  lines.push(`Sent via CEYLORA Demo Boutique`);
+
+  lines.push(
+    ``,
+    `📎 _CEYLORA Luxury Invoice Card (PNG) attached._`,
+    `_“More than a perfume… A piece of Sri Lanka.”_`
+  );
 
   return lines.join("\n");
 }
@@ -129,7 +162,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+  const [startInCheckout, setStartInCheckout] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const openCheckout = useCallback(() => {
+    setStartInCheckout(true);
+    setCartOpen(true);
+  }, []);
+
+  const clearCheckoutIntent = useCallback(() => {
+    setStartInCheckout(false);
+  }, []);
 
   useEffect(() => {
     try {
@@ -254,6 +297,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       subtotalLkr,
       cartOpen,
       setCartOpen,
+      startInCheckout,
+      openCheckout,
+      clearCheckoutIntent,
       toastMessage,
       addProduct,
       addGiftCard,
@@ -266,6 +312,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       itemCount,
       subtotalLkr,
       cartOpen,
+      startInCheckout,
+      openCheckout,
+      clearCheckoutIntent,
       toastMessage,
       addProduct,
       addGiftCard,
