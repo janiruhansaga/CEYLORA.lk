@@ -11,6 +11,7 @@ export interface InvoiceOrderSnapshot {
   subtotalLkr: number;
   customer: OrderCustomerDetails;
   whatsappUrl: string;
+  whatsappMessage: string;
 }
 
 function drawRoundedRect(

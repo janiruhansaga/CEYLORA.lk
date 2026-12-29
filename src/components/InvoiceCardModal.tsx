@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import {
   Check,
+  ClipboardCheck,
   Download,
   Loader2,
   MessageCircle,
+  Share2,
   Sparkles,
   X,
 } from "lucide-react";
@@ -29,13 +31,21 @@ export function InvoiceCardModal({
 }: InvoiceCardModalProps) {
   const [theme, setTheme] = useState<InvoiceThemeId>("noir-gold");
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const blobRef = useRef<Blob | null>(null);
   const [rendering, setRendering] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
+  const [canNativeShareFiles, setCanNativeShareFiles] = useState(false);
+  const [waStatus, setWaStatus] = useState<{
+    mode: "clipboard" | "downloaded" | "shared";
+    text: string;
+  } | null>(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
 
   useEffect(() => {
     if (!order) {
       setPreviewUrl(null);
+      blobRef.current = null;
+      setWaStatus(null);
       return;
     }
 
@@ -47,12 +57,34 @@ export function InvoiceCardModal({
     renderInvoiceCardToBlob(order, theme)
       .then((blob) => {
         if (!cancelled) {
+          blobRef.current = blob;
           createdUrl = URL.createObjectURL(blob);
           setPreviewUrl(createdUrl);
+
+          // Detect Web Share API Level 2 (native image file + text share on mobile)
+          try {
+            if (
+              typeof navigator !== "undefined" &&
+              typeof navigator.share === "function" &&
+              typeof navigator.canShare === "function"
+            ) {
+              const testFile = new File([blob], "ceylora-invoice.png", {
+                type: "image/png",
+              });
+              setCanNativeShareFiles(navigator.canShare({ files: [testFile] }));
+            } else {
+              setCanNativeShareFiles(false);
+            }
+          } catch {
+            setCanNativeShareFiles(false);
+          }
         }
       })
       .catch(() => {
-        if (!cancelled) setPreviewUrl(null);
+        if (!cancelled) {
+          blobRef.current = null;
+          setPreviewUrl(null);
+        }
       })
       .finally(() => {
         if (!cancelled) setRendering(false);
@@ -82,35 +114,106 @@ export function InvoiceCardModal({
 
   if (!order) return null;
 
-  const handleDownloadPng = async () => {
-    let url = previewUrl;
-    let tempUrl: string | null = null;
-    if (!url) {
-      setRendering(true);
-      try {
-        const blob = await renderInvoiceCardToBlob(order, theme);
-        tempUrl = URL.createObjectURL(blob);
-        url = tempUrl;
-      } finally {
-        setRendering(false);
-      }
-    }
-    if (!url) return;
-
-    const link = document.createElement("a");
+  const getFileName = () => {
     const safeRef = order.orderId.replace(/[^a-zA-Z0-9-]+/g, "");
-    link.download = `CEYLORA-Invoice-${safeRef}.png`;
+    return `CEYLORA-Invoice-${safeRef}.png`;
+  };
+
+  const ensureBlob = async (): Promise<Blob | null> => {
+    if (blobRef.current) return blobRef.current;
+    setRendering(true);
+    try {
+      const blob = await renderInvoiceCardToBlob(order, theme);
+      blobRef.current = blob;
+      return blob;
+    } catch {
+      return null;
+    } finally {
+      setRendering(false);
+    }
+  };
+
+  const triggerPngDownload = (blob: Blob) => {
+    const url = previewUrl || URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.download = getFileName();
     link.href = url;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-
-    if (tempUrl) {
-      window.setTimeout(() => URL.revokeObjectURL(tempUrl!), 2000);
+    if (!previewUrl) {
+      window.setTimeout(() => URL.revokeObjectURL(url), 2000);
     }
+  };
 
+  const handleDownloadPng = async () => {
+    const blob = await ensureBlob();
+    if (!blob) return;
+    triggerPngDownload(blob);
     setDownloaded(true);
     window.setTimeout(() => setDownloaded(false), 2600);
+  };
+
+  const handleSendInvoiceOnWhatsApp = async () => {
+    const blob = await ensureBlob();
+
+    let copiedToClipboard = false;
+    if (
+      blob &&
+      typeof navigator !== "undefined" &&
+      navigator.clipboard &&
+      typeof navigator.clipboard.write === "function" &&
+      typeof window.ClipboardItem !== "undefined"
+    ) {
+      try {
+        await navigator.clipboard.write([
+          new window.ClipboardItem({ "image/png": blob }),
+        ]);
+        copiedToClipboard = true;
+      } catch {
+        copiedToClipboard = false;
+      }
+    }
+
+    // Always provide the PNG file if clipboard image copy isn't available
+    if (blob && !copiedToClipboard) {
+      triggerPngDownload(blob);
+    }
+
+    // Open WhatsApp with the full structured luxury invoice message pre-filled
+    window.open(order.whatsappUrl, "_blank", "noopener,noreferrer");
+
+    if (copiedToClipboard) {
+      setWaStatus({
+        mode: "clipboard",
+        text: "WhatsApp opened with your full invoice message & PNG copied to clipboard — press Ctrl+V (or ⌘+V) in WhatsApp to attach the invoice card!",
+      });
+    } else {
+      setWaStatus({
+        mode: "downloaded",
+        text: "WhatsApp opened with your full invoice message & PNG saved to your device — tap 📎 in WhatsApp to attach the invoice image.",
+      });
+    }
+  };
+
+  const handleNativeShareWithImage = async () => {
+    const blob = await ensureBlob();
+    if (!blob) return;
+    const file = new File([blob], getFileName(), { type: "image/png" });
+
+    try {
+      await navigator.share({
+        title: `CEYLORA Boutique Invoice — ${order.orderId}`,
+        text: order.whatsappMessage,
+        files: [file],
+      });
+      setWaStatus({
+        mode: "shared",
+        text: "Invoice PNG & full order message shared!",
+      });
+    } catch {
+      // User dismissed share sheet — fall back gracefully without error
+    }
   };
 
   const handleCardMove = (e: MouseEvent<HTMLDivElement>) => {
@@ -279,46 +382,72 @@ export function InvoiceCardModal({
             </div>
 
             <div className="space-y-3">
-              {/* Primary CTA: Download High-Res PNG Invoice Card */}
+              {/* Primary CTA: Send Full Invoice + Copy/Attach PNG on WhatsApp */}
+              <button
+                type="button"
+                onClick={handleSendInvoiceOnWhatsApp}
+                disabled={rendering}
+                className="liquid-gold-cta w-full rounded-full py-3.5 px-5 text-[11px] uppercase tracking-[0.15em] text-espresso-deep font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer disabled:opacity-60"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0" />
+                <span>Send Invoice + PNG on WhatsApp</span>
+              </button>
+
+              {/* Native Mobile Share Button (Attaches actual PNG File + Invoice Text directly to WhatsApp) */}
+              {canNativeShareFiles && (
+                <button
+                  type="button"
+                  onClick={handleNativeShareWithImage}
+                  disabled={rendering}
+                  className="liquid-glass-surface w-full rounded-full py-3.5 px-5 text-[11px] uppercase tracking-[0.15em] text-gold-light border-gold-light/45 hover:border-gold-light hover:bg-gold/15 inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all cursor-pointer disabled:opacity-60"
+                >
+                  <Share2 className="h-4 w-4 shrink-0" />
+                  <span>Share PNG + Message (Mobile)</span>
+                </button>
+              )}
+
+              {/* Secondary CTA: Direct High-Res PNG Download */}
               <button
                 type="button"
                 onClick={handleDownloadPng}
                 disabled={rendering}
-                className="liquid-gold-cta w-full rounded-full py-3.5 px-5 text-[11px] uppercase tracking-[0.16em] text-espresso-deep font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer disabled:opacity-60"
+                className="liquid-glass-surface w-full rounded-full py-3.5 px-5 text-[11px] uppercase tracking-[0.16em] text-cream hover:border-gold-light/70 hover:text-gold-light inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all cursor-pointer disabled:opacity-60"
               >
                 {downloaded ? (
                   <>
-                    <Check className="h-4 w-4 shrink-0" />
+                    <Check className="h-4 w-4 shrink-0 text-gold-light" />
                     <span>Invoice PNG Downloaded!</span>
                   </>
                 ) : (
                   <>
-                    <Download className="h-4 w-4 shrink-0" />
+                    <Download className="h-4 w-4 shrink-0 text-gold-light" />
                     <span>Download Invoice (PNG)</span>
                   </>
                 )}
               </button>
 
-              {/* Secondary CTA: Send Order via WhatsApp */}
-              <a
-                href={order.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="liquid-glass-surface w-full rounded-full py-3.5 px-5 text-[11px] uppercase tracking-[0.16em] text-cream hover:border-gold-light/70 hover:text-gold-light inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all"
-              >
-                <MessageCircle className="h-4 w-4 shrink-0 text-gold-light" />
-                <span>Send via WhatsApp</span>
-              </a>
-
-              <p className="text-[11px] leading-relaxed text-sand/70 text-center px-2">
-                Save your luxury PNG invoice card and share it directly in your
-                WhatsApp chat with our Colombo concierge.
-              </p>
+              {/* Live Clipboard / Attachment Guidance Toast inside Modal */}
+              {waStatus ? (
+                <div
+                  role="status"
+                  className="rounded-2xl border border-gold-light/45 bg-gold/12 px-4 py-3 text-[11.5px] leading-relaxed text-cream flex items-start gap-2.5"
+                >
+                  <ClipboardCheck className="h-4 w-4 shrink-0 text-gold-light mt-0.5" />
+                  <span>{waStatus.text}</span>
+                </div>
+              ) : (
+                <p className="text-[11px] leading-relaxed text-sand/75 text-center px-1">
+                  Clicking <strong>Send Invoice + PNG</strong> opens WhatsApp
+                  with your full formatted invoice message and automatically
+                  copies (or saves) the PNG card so you can paste/attach it in 1
+                  tap.
+                </p>
+              )}
 
               <button
                 type="button"
                 onClick={onClearAndClose}
-                className="w-full pt-2 text-center text-[11px] uppercase tracking-[0.22em] text-sand/65 hover:text-gold-light transition-colors cursor-pointer"
+                className="w-full pt-1 text-center text-[11px] uppercase tracking-[0.22em] text-sand/65 hover:text-gold-light transition-colors cursor-pointer"
               >
                 Clear Bag &amp; Continue Browsing
               </button>

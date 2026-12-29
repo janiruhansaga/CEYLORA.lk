@@ -25,7 +25,10 @@ import {
 import { formatLkr } from "@/data/store";
 import { siteConfig } from "@/config/site";
 import { InvoiceCardModal } from "@/components/InvoiceCardModal";
-import type { InvoiceOrderSnapshot } from "@/lib/invoiceCanvas";
+import {
+  formatInvoiceDate,
+  type InvoiceOrderSnapshot,
+} from "@/lib/invoiceCanvas";
 
 const initialCustomer: OrderCustomerDetails = {
   fullName: "",
@@ -42,6 +45,8 @@ export function CartDrawer() {
     subtotalLkr,
     cartOpen,
     setCartOpen,
+    startInCheckout,
+    clearCheckoutIntent,
     updateQuantity,
     removeItem,
     clearCart,
@@ -55,6 +60,13 @@ export function CartDrawer() {
     null
   );
   const [invoiceModalOpen, setInvoiceModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (cartOpen && startInCheckout && items.length > 0) {
+      setStep("checkout");
+      clearCheckoutIntent();
+    }
+  }, [cartOpen, startInCheckout, items.length, clearCheckoutIntent]);
 
   useEffect(() => {
     if (!cartOpen) return;
@@ -97,22 +109,25 @@ export function CartDrawer() {
     }
 
     setFormError(null);
+    const issuedAtIso = new Date().toISOString();
     const orderId = `CEY-ORD-${Date.now().toString(36).toUpperCase()}`;
     const messageText = buildWhatsAppOrderMessage(
       orderId,
       items,
       subtotalLkr,
-      customer
+      customer,
+      formatInvoiceDate(issuedAtIso)
     );
     const whatsappUrl = buildWhatsAppLink(messageText);
 
     const snapshot: InvoiceOrderSnapshot = {
       orderId,
-      issuedAtIso: new Date().toISOString(),
+      issuedAtIso,
       items: items.map((it) => ({ ...it })),
       subtotalLkr,
       customer: { ...customer },
       whatsappUrl,
+      whatsappMessage: messageText,
     };
 
     setInvoiceOrder(snapshot);
