@@ -165,7 +165,7 @@ export function AtmosphericClouds({
       ref={wrapRef}
       aria-hidden="true"
       style={TOP_FEATHER_MASK}
-      className={`pointer-events-none relative -mt-52 sm:-mt-64 lg:-mt-76 h-72 sm:h-88 lg:h-[26rem] w-full overflow-hidden z-30 select-none ${className}`}
+      className={`pointer-events-none relative -mt-20 sm:-mt-28 lg:-mt-32 h-32 sm:h-40 lg:h-48 w-full overflow-hidden z-20 select-none ${className}`}
     >
       {/* Layer 4: Fine atmospheric haze softening the lower mountain ridge */}
       <CloudRibbon
@@ -207,8 +207,8 @@ export function AtmosphericClouds({
         />
       </div>
 
-      {/* Seamless solid Warm Cream floor fuse so zero 1px gap ever appears */}
-      <div className="absolute inset-x-0 bottom-0 h-12 sm:h-16 bg-gradient-to-t from-cream via-cream/95 to-transparent" />
+      {/* Seamless solid Warm Cream floor fuse so zero horizontal seam ever appears */}
+      <div className="absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-cream via-cream/95 to-transparent" />
     </div>
   );
 }

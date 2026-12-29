@@ -13,13 +13,17 @@ export interface ProductionStage {
 export interface FragranceNote {
   id: string;
   name: string;
+  shortName: string;
   role: "Signature Heart" | "Warm Base" | "Luminous Top" | "Velvet Dry-Down";
   character: string;
   description: string;
   botanical: string;
   image: string;
   imageAlt: string;
+  bottleImage: string;
+  bottleAlt: string;
   accentColor: string;
+  auraColor: string;
 }
 
 export interface EditorialChapter {
@@ -106,6 +110,7 @@ export const fragranceNotes: FragranceNote[] = [
   {
     id: "cinnamon",
     name: "CEYLON CINNAMON",
+    shortName: "Ceylon Cinnamon",
     role: "Signature Heart",
     character: "Warm & Exotic",
     botanical: "Cinnamomum verum · Sri Lanka",
@@ -114,11 +119,16 @@ export const fragranceNotes: FragranceNote[] = [
     image: assetPath("/images/macro-cinnamon.webp"),
     imageAlt:
       "Macro photography of authentic paper-thin rolled Ceylon cinnamon quills and fine cinnamon powder",
+    bottleImage: assetPath("/images/bottles/bottle-cinnamon.webp"),
+    bottleAlt:
+      "CEYLORA 30ml Ceylon Cinnamon amber perfume bottle surrounded by hand-rolled cinnamon quills and tropical blossom",
     accentColor: "#9B4F2E",
+    auraColor: "rgba(224, 138, 60, 0.44)",
   },
   {
     id: "vanilla",
     name: "VANILLA",
+    shortName: "Vanilla",
     role: "Warm Base",
     character: "Sweet & Smooth",
     botanical: "Cured Vanilla Pod & Orchid",
@@ -127,11 +137,16 @@ export const fragranceNotes: FragranceNote[] = [
     image: assetPath("/images/macro-vanilla.webp"),
     imageAlt:
       "Close-up luxury photography of dark cured vanilla bean pods split open beside a warm-cream vanilla orchid",
+    bottleImage: assetPath("/images/bottles/bottle-vanilla.webp"),
+    bottleAlt:
+      "CEYLORA 30ml Vanilla golden honey perfume bottle surrounded by dark cured vanilla pods and creamy vanilla orchid",
     accentColor: "#DCC9AE",
+    auraColor: "rgba(238, 198, 120, 0.44)",
   },
   {
     id: "citrus",
     name: "CITRUS",
+    shortName: "Citrus",
     role: "Luminous Top",
     character: "Fresh & Vibrant",
     botanical: "Sunlit Tropical Zest",
@@ -140,11 +155,16 @@ export const fragranceNotes: FragranceNote[] = [
     image: assetPath("/images/macro-citrus.webp"),
     imageAlt:
       "Moody macro photography of glistening golden citrus slices against dark espresso slate",
+    bottleImage: assetPath("/images/bottles/bottle-citrus.webp"),
+    bottleAlt:
+      "CEYLORA 30ml Citrus sunlit citrine perfume bottle surrounded by fresh Ceylon orange wedges and citrus leaves",
     accentColor: "#B89A62",
+    auraColor: "rgba(248, 174, 58, 0.48)",
   },
   {
     id: "woody",
     name: "WOODY",
+    shortName: "Woody",
     role: "Velvet Dry-Down",
     character: "Deep & Elegant",
     botanical: "Warm Woods & Amber Resin",
@@ -153,7 +173,11 @@ export const fragranceNotes: FragranceNote[] = [
     image: assetPath("/images/macro-woody.webp"),
     imageAlt:
       "Macro photography of aged warm cedarwood shavings and glistening golden amber resin droplets on volcanic stone",
+    bottleImage: assetPath("/images/bottles/bottle-woody.webp"),
+    bottleAlt:
+      "CEYLORA 30ml Woody smoked mahogany perfume bottle surrounded by sculpted sandalwood curls and golden amber resin",
     accentColor: "#A94E32",
+    auraColor: "rgba(186, 102, 48, 0.44)",
   },
 ];
 

@@ -141,41 +141,99 @@ export function StorySection() {
     <section
       id="story"
       ref={sectionRef}
-      className="relative bg-cream text-espresso pt-8 pb-24 sm:pt-12 sm:pb-32 lg:pt-14 lg:pb-36 overflow-hidden"
+      className="relative bg-cream text-espresso pt-6 pb-24 sm:pt-10 sm:pb-32 lg:pt-10 lg:pb-36 overflow-hidden"
     >
-      {/* Subtle Warm Sunbeam Glow Behind Frosted Cream Glass */}
+      {/* Subtle Warm Sunbeam Glow & Heritage Stupa / Botanical Watermarks */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute top-24 right-[8%] h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(184,154,98,0.18)_0%,transparent_70%)] blur-3xl" />
+
+        {/* Subtle Sri Lankan Dagoba / Stupa Line-Art Watermark (Left) */}
+        <svg
+          viewBox="0 0 180 280"
+          fill="none"
+          className="hidden md:block absolute -left-8 top-4 h-64 w-44 text-gold/25"
+        >
+          <path
+            d="M90 12 L90 52 M81 52 L99 52 M76 62 L104 62 M71 74 L109 74 M66 88 L114 88 C142 104 156 138 156 184 L24 184 C24 138 38 104 66 88 Z M16 196 L164 196 M10 212 L170 212 M4 228 L176 228"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+
+        {/* Subtle Ceylon Botanical Leaf Watermark (Right) */}
+        <svg
+          viewBox="0 0 200 280"
+          fill="none"
+          className="hidden md:block absolute -right-6 top-2 h-64 w-48 text-gold/25"
+        >
+          <path
+            d="M170 250 C145 190 118 128 84 30 M148 198 C108 186 78 164 60 132 M126 144 C156 122 174 96 182 64 M104 94 C72 86 48 68 34 42 M138 228 C166 212 184 188 192 162"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
+        </svg>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
-        {/* Editorial Heritage Intro */}
-        <div className="story-intro-trigger grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="story-intro-reveal inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.32em] text-cinnamon font-medium">
-              <span className="h-px w-8 bg-cinnamon/70" />
-              Our Story &middot; Cinnamon Heritage
-            </p>
-            <h2 className="story-intro-reveal mt-5 font-serif text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.08] tracking-[0.01em] text-espresso">
-              Born from the Soul of Ceylon.
+      <div className="relative z-10 mx-auto max-w-[1380px] px-6 lg:px-10">
+        {/* Reference-Matched Editorial Heritage Intro + 3 Rounded Photo Cards */}
+        <div className="story-intro-trigger grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-4">
+            <h2 className="story-intro-reveal font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-normal leading-[1.06] tracking-[0.01em] text-espresso">
+              Our Story
             </h2>
-          </div>
-
-          <div className="lg:col-span-5">
-            <p className="story-intro-reveal text-base sm:text-[17px] leading-relaxed text-espresso/82 font-light">
-              For centuries, Sri Lanka&mdash;historically known as Ceylon&mdash;has
-              been revered as the true homeland of authentic{" "}
-              <em className="font-serif text-lg text-cinnamon">
+            <p className="story-intro-reveal mt-2 font-serif italic text-xl sm:text-2xl text-espresso/85 font-light">
+              Born from the Soul of Ceylon.
+            </p>
+            <p className="story-intro-reveal mt-4 text-sm sm:text-[15px] leading-relaxed text-espresso/78 font-light">
+              Inspired by the rich heritage of authentic Sri Lankan{" "}
+              <em className="font-serif text-base text-cinnamon">
                 Cinnamomum verum
               </em>
-              . Unlike harsher varieties found elsewhere, true Ceylon cinnamon
-              is paper-thin, delicately sweet, and remarkably complex.
+              , CEYLORA elevates mist-draped plantations, sunlit earth, and
+              generational craftsmanship into modern luxury perfumery.
             </p>
-            <p className="story-intro-reveal mt-4 text-sm sm:text-[15px] leading-relaxed text-espresso/72 font-light">
-              CEYLORA elevates this living botanical heritage into fine modern
-              perfumery&mdash;honoring the mist-draped plantations, sunlit
-              earth, and generational craftsmanship of Sri Lanka in every drop.
-            </p>
+          </div>
+
+          {/* 3 Rounded Heritage Photography Cards */}
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+            {[
+              {
+                src: assetPath("/images/macro-cinnamon.webp"),
+                alt: "Hand-rolled authentic Ceylon cinnamon quills",
+                caption: "True Ceylon Cinnamon",
+              },
+              {
+                src: assetPath("/images/plantation-heritage.webp"),
+                alt: "Misty emerald Sri Lankan cinnamon hills at golden sunrise",
+                caption: "Emerald Highlands",
+              },
+              {
+                src: assetPath("/images/harvest-craft.webp"),
+                alt: "Artisan harvesting fine Ceylon cinnamon inner bark",
+                caption: "Generational Craft",
+              },
+            ].map((card) => (
+              <figure
+                key={card.caption}
+                className="story-intro-reveal group relative aspect-[16/11] w-full overflow-hidden rounded-2xl border border-white/70 bg-sand/40 shadow-[0_18px_42px_rgba(33,23,16,0.12)]"
+              >
+                <Image
+                  src={card.src}
+                  alt={card.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 24vw"
+                  className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso-deep/75 via-espresso-deep/20 to-transparent p-3">
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-cream/95 font-medium">
+                    {card.caption}
+                  </span>
+                </div>
+              </figure>
+            ))}
           </div>
         </div>
 
