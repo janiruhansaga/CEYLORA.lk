@@ -1,8 +1,8 @@
 "use client";
 
-import { MessageCircle, ShoppingBag } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import { buildWhatsAppLink, useStore } from "@/context/StoreContext";
-import { siteConfig } from "@/config/site";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 export function FloatingWhatsAppButton() {
   const { toastMessage, itemCount, setCartOpen } = useStore();
@@ -28,24 +28,24 @@ export function FloatingWhatsAppButton() {
         </button>
       )}
 
-      {/* Floating Liquid Glass WhatsApp Concierge Pill (High Contrast Over Both Dark & Cream/Cloud Areas) */}
+      {/* Floating Liquid Glass WhatsApp Concierge Pill (Authentic Logo, No Visible Number) */}
       <a
         href={whatsappConciergeHref}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Chat and order on WhatsApp ${siteConfig.contact.whatsappDisplay}`}
-        className="liquid-glass-strong group inline-flex items-center gap-3 rounded-full border-gold/40 px-4 py-2.5 text-cream transition-all duration-300 hover:border-gold/80 hover:scale-[1.03]"
+        aria-label="Chat and order on WhatsApp"
+        className="liquid-glass-strong group inline-flex items-center gap-3 rounded-full border-gold-light/35 p-2 sm:pl-2 sm:pr-5 text-cream transition-all duration-300 hover:border-[#25D366]/70 hover:scale-[1.03] shadow-[0_14px_38px_rgba(0,0,0,0.48)]"
       >
-        <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366]/20 border border-[#25D366]/55 text-[#4ADE80] transition-colors group-hover:bg-[#25D366]/30">
-          <MessageCircle className="h-4 w-4" />
-          <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#25D366] ring-2 ring-espresso-deep" />
+        <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#2EE070] to-[#1DA851] text-white shadow-[0_4px_16px_rgba(37,211,102,0.45)] transition-transform duration-300 group-hover:scale-105">
+          <WhatsAppIcon className="h-5 w-5" />
+          <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#4ADE80] ring-2 ring-espresso-deep" />
         </span>
-        <span className="hidden sm:flex flex-col leading-tight pr-1">
-          <span className="text-[9px] uppercase tracking-[0.26em] text-gold-light">
-            WhatsApp Order
+        <span className="hidden sm:flex flex-col leading-tight">
+          <span className="text-[9px] uppercase tracking-[0.24em] text-gold-light">
+            WhatsApp
           </span>
-          <span className="text-xs font-medium text-cream tracking-wider">
-            {siteConfig.contact.whatsappDisplay}
+          <span className="text-xs font-medium text-cream tracking-[0.04em]">
+            Order Concierge
           </span>
         </span>
       </a>

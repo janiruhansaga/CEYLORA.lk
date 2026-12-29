@@ -7,7 +7,6 @@ import {
   ArrowRight,
   Check,
   Gift,
-  MessageCircle,
   Minus,
   Plus,
   ShoppingBag,
@@ -15,7 +14,7 @@ import {
 } from "lucide-react";
 import { demoStoreProducts, formatLkr, type StoreProduct } from "@/data/store";
 import { buildWhatsAppLink, useStore } from "@/context/StoreContext";
-import { siteConfig } from "@/config/site";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 type StoreFilter = "all" | "fragrance" | "gift-set";
 
@@ -185,7 +184,7 @@ function ProductCard({ product }: { product: StoreProduct }) {
               }}
               className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/18 bg-white/[0.06] py-2.5 text-[10px] uppercase tracking-[0.16em] text-cream/90 hover:border-gold-light/65 hover:text-gold-light transition-colors cursor-pointer"
             >
-              <MessageCircle className="h-3.5 w-3.5 text-gold-light" />
+              <WhatsAppIcon className="h-3.5 w-3.5 text-[#4ADE80]" />
               WhatsApp Buy
             </button>
             <button
@@ -266,7 +265,7 @@ export function BoutiqueStoreSection({
               Discover all four signature 30ml Eau de Parfum editions—Ceylon
               Cinnamon, Golden Vanilla, Sunlit Citrus, and Resinous Woody—along
               with luxury gift coffrets. Add items to your Liquid Glass bag or
-              confirm instantly via WhatsApp on{" "}
+              confirm instantly via{" "}
               <a
                 href={buildWhatsAppLink(
                   "Hello CEYLORA! I would like to enquire about your fragrances."
@@ -275,7 +274,7 @@ export function BoutiqueStoreSection({
                 rel="noopener noreferrer"
                 className="text-gold-light underline underline-offset-4 hover:text-cream"
               >
-                {siteConfig.contact.whatsappDisplay}
+                WhatsApp Concierge
               </a>
               .
             </p>
@@ -385,9 +384,8 @@ export function BoutiqueStoreSection({
         )}
 
         <p className="mt-10 text-center text-[11px] tracking-[0.14em] text-sand/55">
-          Orders are confirmed personally via WhatsApp concierge (
-          {siteConfig.contact.whatsappDisplay}) with complimentary luxury gift
-          wrapping across Sri Lanka.
+          Orders are confirmed personally via our WhatsApp concierge with
+          complimentary luxury gift wrapping across Sri Lanka.
         </p>
       </div>
     </section>
