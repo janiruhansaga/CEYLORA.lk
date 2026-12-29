@@ -6,11 +6,11 @@ import {
   ClipboardCheck,
   Download,
   Loader2,
-  MessageCircle,
   Share2,
   Sparkles,
   X,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import {
   renderInvoiceCardToBlob,
   type InvoiceOrderSnapshot,
@@ -389,7 +389,7 @@ export function InvoiceCardModal({
                 disabled={rendering}
                 className="liquid-gold-cta w-full rounded-full py-3.5 px-5 text-[11px] uppercase tracking-[0.15em] text-espresso-deep font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer disabled:opacity-60"
               >
-                <MessageCircle className="h-4 w-4 shrink-0" />
+                <WhatsAppIcon className="h-4 w-4 shrink-0" />
                 <span>Send Invoice + PNG on WhatsApp</span>
               </button>
 

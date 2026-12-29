@@ -6,11 +6,11 @@ import {
   ArrowLeft,
   Gift,
   Mail,
-  MessageCircle,
   Sparkles,
 } from "lucide-react";
 import { AtmosphericClouds } from "@/components/AtmosphericClouds";
 import { GiftCardStudio } from "@/components/GiftCardStudio";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { assetPath } from "@/lib/assets";
 import { siteConfig } from "@/config/site";
 
@@ -37,7 +37,7 @@ const GIFT_STEPS = [
     number: "03",
     title: "Confirm via WhatsApp Concierge",
     description:
-      "Add to your Boutique Bag or place your demo gift order directly on WhatsApp (078 335 1453) for instant digital gifting or a printed cotton keepsake envelope.",
+      "Add to your Boutique Bag or place your demo gift order directly with our WhatsApp concierge for instant digital gifting or a printed cotton keepsake envelope.",
   },
 ];
 
@@ -113,7 +113,7 @@ export default function GiftCardPage() {
                   rel="noopener noreferrer"
                   className="glass-frosted rounded-full inline-flex items-center justify-center gap-2 px-7 py-3.5 text-xs uppercase tracking-[0.22em] text-cream hover:border-gold/75 hover:text-gold-light transition-all"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 text-gold-light" />
+                  <WhatsAppIcon className="h-3.5 w-3.5 text-[#4ADE80]" />
                   WhatsApp Concierge
                 </a>
               </div>
@@ -245,7 +245,7 @@ export default function GiftCardPage() {
               </div>
               <div className="p-7 sm:p-8">
                 <div className="flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-gold-light">
-                  <MessageCircle className="h-4 w-4" />
+                  <WhatsAppIcon className="h-4 w-4 text-[#4ADE80]" />
                   <span>Digital WhatsApp Card</span>
                 </div>
                 <h3 className="mt-2.5 font-serif text-3xl font-light text-cream">
@@ -254,8 +254,8 @@ export default function GiftCardPage() {
                 <p className="mt-3 text-sm leading-relaxed text-sand/80 font-light">
                   Perfect for last-minute celebrations or loved ones abroad.
                   Download your personalized PNG artwork right from our studio
-                  and confirm your gift code through our WhatsApp concierge on{" "}
-                  {siteConfig.contact.whatsappDisplay}.
+                  and confirm your gift code directly through our WhatsApp
+                  concierge.
                 </p>
               </div>
             </article>

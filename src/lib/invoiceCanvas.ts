@@ -710,7 +710,7 @@ async function renderInvoiceCardCanvas(
   ctx.fillStyle = palette.goldAccent;
   ctx.font = '600 13px "Segoe UI", sans-serif';
   ctx.fillText(
-    `WHATSAPP CONCIERGE: ${siteConfig.contact.whatsappDisplay}   ·   ${siteConfig.contact.location.toUpperCase()}`,
+    `WHATSAPP CONCIERGE   ·   ${siteConfig.contact.location.toUpperCase()}`,
     PAD + 8,
     footerY + 62
   );

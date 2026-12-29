@@ -8,10 +8,11 @@ import {
   Loader2,
   Mail,
   MapPin,
-  Phone,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { partnershipSegments, partnershipTypes } from "@/data/ceylora";
+import { buildWhatsAppLink } from "@/context/StoreContext";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 interface FormState {
   name: string;
@@ -492,22 +493,25 @@ export function ContactSection() {
                   </div>
                 </div>
 
-                {siteConfig.contact.phone && (
-                  <div className="flex items-start gap-3.5">
-                    <Phone className="h-4 w-4 text-gold shrink-0 mt-1" />
-                    <div>
-                      <p className="text-[10px] uppercase tracking-[0.24em] text-sand/60">
-                        Telephone
-                      </p>
-                      <a
-                        href={`tel:${siteConfig.contact.phone}`}
-                        className="text-cream hover:text-gold-light transition-colors"
-                      >
-                        {siteConfig.contact.phone}
-                      </a>
-                    </div>
+                <div className="flex items-start gap-3.5">
+                  <WhatsAppIcon className="h-4 w-4 text-gold shrink-0 mt-1" />
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.24em] text-sand/60">
+                      WhatsApp Concierge
+                    </p>
+                    <a
+                      href={buildWhatsAppLink(
+                        "Hello CEYLORA! I would like to connect with your concierge desk."
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-cream hover:text-gold-light transition-colors"
+                    >
+                      <span>Chat Directly on WhatsApp</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-gold" />
+                    </a>
                   </div>
-                )}
+                </div>
 
                 <div className="flex items-start gap-3.5">
                   <MapPin className="h-4 w-4 text-gold shrink-0 mt-1" />

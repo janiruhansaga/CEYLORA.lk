@@ -6,7 +6,6 @@ import {
   Check,
   Download,
   Gift,
-  MessageCircle,
   RotateCw,
   ShoppingBag,
   Sparkles,
@@ -19,7 +18,7 @@ import {
   type GiftCardThemeId,
 } from "@/data/store";
 import { buildWhatsAppLink, useStore } from "@/context/StoreContext";
-import { siteConfig } from "@/config/site";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 function wrapCanvasText(
   ctx: CanvasRenderingContext2D,
@@ -237,7 +236,7 @@ export function GiftCardStudio({
       ctx.fillStyle = selectedTheme.canvasMutedColor;
       ctx.font = '500 15px "Segoe UI", sans-serif';
       ctx.fillText(
-        `${deliveryFormat.toUpperCase()}  ·  REF ${previewSerial}  ·  WHATSAPP ${siteConfig.contact.whatsappDisplay}`,
+        `${deliveryFormat.toUpperCase()}  ·  REF ${previewSerial}  ·  WHATSAPP CONCIERGE`,
         leftX,
         878
       );
@@ -445,8 +444,8 @@ export function GiftCardStudio({
                   </div>
 
                   <p className={`text-[10px] tracking-[0.16em] ${selectedTheme.mutedClass}`}>
-                    Redeemable on CEYLORA Signature Editions &middot; Concierge
-                    WhatsApp: {siteConfig.contact.whatsappDisplay}
+                    Redeemable on CEYLORA Signature Editions &middot; WhatsApp
+                    Concierge
                   </p>
                 </div>
               )}
@@ -737,7 +736,7 @@ export function GiftCardStudio({
                   : "border-espresso/30 bg-white/70 text-espresso hover:border-cinnamon hover:text-cinnamon"
               }`}
             >
-              <MessageCircle className="h-4 w-4 text-gold" />
+              <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
               WhatsApp Order
             </button>
           </div>
@@ -766,8 +765,8 @@ export function GiftCardStudio({
         >
           <Gift className={`h-3.5 w-3.5 shrink-0 ${labelClass}`} />
           <span>
-            Orders are confirmed via WhatsApp ({siteConfig.contact.whatsappDisplay}
-            ) with complimentary wax-sealed presentation for printed cards.
+            Orders are confirmed via our WhatsApp concierge with complimentary
+            wax-sealed presentation for printed cards.
           </span>
         </div>
       </form>

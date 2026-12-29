@@ -9,7 +9,6 @@ import {
   Download,
   FileText,
   Gift,
-  MessageCircle,
   Minus,
   Plus,
   ShoppingBag,
@@ -23,7 +22,7 @@ import {
   type OrderCustomerDetails,
 } from "@/context/StoreContext";
 import { formatLkr } from "@/data/store";
-import { siteConfig } from "@/config/site";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { InvoiceCardModal } from "@/components/InvoiceCardModal";
 import {
   formatInvoiceDate,
@@ -350,9 +349,9 @@ export function CartDrawer() {
                   WhatsApp Concierge Checkout
                 </p>
                 <p className="leading-relaxed">
-                  Submitting sends your formatted demo order directly to CEYLORA
-                  WhatsApp (<strong>{siteConfig.contact.whatsappDisplay}</strong>
-                  ). No online payment is collected on this demo.
+                  Submitting prepares your luxury CEYLORA invoice card and
+                  formats your demo order for our WhatsApp concierge. No online
+                  payment is collected on this demo.
                 </p>
               </div>
 
@@ -485,8 +484,8 @@ export function CartDrawer() {
                 <p className="mt-2 text-xs text-sand/80 max-w-xs mx-auto leading-relaxed">
                   Your luxury CEYLORA invoice card (
                   <strong>{formatLkr(invoiceOrder.subtotalLkr)}</strong>) is
-                  ready to download as a PNG and share on WhatsApp (
-                  <strong>{siteConfig.contact.whatsappDisplay}</strong>).
+                  ready to download as a PNG and share directly with our
+                  WhatsApp concierge.
                 </p>
               </div>
 
@@ -505,7 +504,7 @@ export function CartDrawer() {
                 rel="noopener noreferrer"
                 className="liquid-glass-surface w-full rounded-full py-3.5 px-5 text-xs uppercase tracking-[0.2em] text-cream hover:border-gold-light/70 hover:text-gold-light font-medium inline-flex items-center justify-center gap-2 transition-all"
               >
-                <MessageCircle className="h-4 w-4 text-gold-light" />
+                <WhatsAppIcon className="h-4 w-4 text-[#4ADE80]" />
                 <span>Open Order in WhatsApp</span>
               </a>
 

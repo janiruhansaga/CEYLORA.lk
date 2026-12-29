@@ -306,7 +306,7 @@ export function Navbar() {
             <div className="mt-3 flex flex-wrap items-center gap-4 text-[11px] uppercase tracking-[0.18em] text-sand/85">
               <span>{siteConfig.contact.location}</span>
               <span className="h-1 w-1 rounded-full bg-gold" />
-              <span>WhatsApp: {siteConfig.contact.whatsappDisplay}</span>
+              <span>WhatsApp Concierge</span>
             </div>
           </div>
         </div>
