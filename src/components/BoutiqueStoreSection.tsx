@@ -16,7 +16,7 @@ import { demoStoreProducts, formatLkr, type StoreProduct } from "@/data/store";
 import { buildWhatsAppLink, useStore } from "@/context/StoreContext";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
-type StoreFilter = "all" | "fragrance" | "gift-set";
+type StoreFilter = "all" | "cinnamon" | "vanilla" | "citrus" | "woody";
 
 function ProductCard({ product }: { product: StoreProduct }) {
   const { addProduct, setCartOpen, openCheckout } = useStore();
@@ -262,13 +262,13 @@ export function BoutiqueStoreSection({
             )}
 
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-sand/80 font-light">
-              Discover all four signature 30ml Eau de Parfum editions—Ceylon
-              Cinnamon, Golden Vanilla, Sunlit Citrus, and Resinous Woody—along
-              with luxury gift coffrets. Add items to your Liquid Glass bag or
-              confirm instantly via{" "}
+              Discover our four signature 30ml Eau de Parfum editions—Ceylon
+              Cinnamon, Golden Vanilla, Sunlit Citrus, and Resinous
+              Woody—crafted exclusively as fine Sri Lankan perfumes. Add your
+              fragrance to the Liquid Glass bag or confirm instantly via{" "}
               <a
                 href={buildWhatsAppLink(
-                  "Hello CEYLORA! I would like to enquire about your fragrances."
+                  "Hello CEYLORA! I would like to enquire about your perfumes."
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -311,7 +311,7 @@ export function BoutiqueStoreSection({
                 </span>
                 <span className="block text-sm text-cream font-light">
                   {itemCount === 0
-                    ? "Empty — Select an Edition"
+                    ? "Empty — Select a Perfume"
                     : `${itemCount} item${itemCount > 1 ? "s" : ""} · ${formatLkr(
                         subtotalLkr
                       )}`}
@@ -321,20 +321,16 @@ export function BoutiqueStoreSection({
           </div>
         </div>
 
-        {/* Category Filter Tabs (Full Store Page) */}
+        {/* Fragrance Family Filter Tabs (Full Store Page) */}
         {!previewOnly && (
           <div className="mt-10 flex flex-wrap items-center gap-2.5">
             {(
               [
-                { id: "all", label: `All Editions (${demoStoreProducts.length})` },
-                {
-                  id: "fragrance",
-                  label: "30ml Signature Perfumes (4)",
-                },
-                {
-                  id: "gift-set",
-                  label: "Luxury Gift & Travel Sets (3)",
-                },
+                { id: "all", label: `All Perfumes (${demoStoreProducts.length})` },
+                { id: "cinnamon", label: "Ceylon Cinnamon" },
+                { id: "vanilla", label: "Golden Vanilla" },
+                { id: "citrus", label: "Sunlit Citrus" },
+                { id: "woody", label: "Resinous Woody" },
               ] as const
             ).map((tab) => {
               const active = filter === tab.id;
