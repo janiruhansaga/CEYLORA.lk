@@ -29,7 +29,7 @@ export function InvoiceCardModal({
   onClose,
   onClearAndClose,
 }: InvoiceCardModalProps) {
-  const [theme, setTheme] = useState<InvoiceThemeId>("noir-gold");
+  const [theme, setTheme] = useState<InvoiceThemeId>("official-template");
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const blobRef = useRef<Blob | null>(null);
   const [rendering, setRendering] = useState(false);
@@ -275,8 +275,8 @@ export function InvoiceCardModal({
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-espresso-deep/75 p-1">
               {(
                 [
-                  { id: "noir-gold", label: "Noir Espresso & Gold" },
-                  { id: "ceylon-ivory", label: "Warm Ceylon Ivory" },
+                  { id: "official-template", label: "Official Invoice Template" },
+                  { id: "noir-gold", label: "Noir Gold Card" },
                 ] as const
               ).map((opt) => {
                 const active = theme === opt.id;
@@ -304,17 +304,17 @@ export function InvoiceCardModal({
               style={{
                 perspective: "1100px",
               }}
-              className="w-full max-w-[460px]"
+              className="w-full max-w-[400px]"
             >
               <div
                 style={{
                   transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
                   transition: "transform 220ms ease-out",
                 }}
-                className="relative overflow-hidden rounded-[22px] border border-gold-light/35 bg-espresso-deep shadow-[0_28px_72px_rgba(0,0,0,0.68)]"
+                className="relative overflow-hidden rounded-[20px] border border-gold-light/35 bg-white shadow-[0_28px_72px_rgba(0,0,0,0.68)]"
               >
                 {rendering || !previewUrl ? (
-                  <div className="flex aspect-[1240/1520] w-full flex-col items-center justify-center gap-3 text-sand/75">
+                  <div className="flex aspect-[1414/2000] w-full flex-col items-center justify-center gap-3 bg-espresso-deep text-sand/75">
                     <Loader2 className="h-7 w-7 animate-spin text-gold-light" />
                     <span className="text-xs uppercase tracking-[0.22em]">
                       Crafting Gold-Foil Invoice Card...
